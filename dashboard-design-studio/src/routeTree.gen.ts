@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AttractionsRouteImport } from './routes/attractions'
+import { Route as CalendrierRouteImport } from './routes/calendrier'
 import { Route as CarteRouteImport } from './routes/carte'
+import { Route as GuideRouteImport } from './routes/guide'
 import { Route as MessagerieRouteImport } from './routes/messagerie'
 import { Route as RapportsRouteImport } from './routes/rapports'
 import { Route as VisiteursRouteImport } from './routes/visiteurs'
@@ -26,9 +28,19 @@ const AttractionsRoute = AttractionsRouteImport.update({
   path: '/attractions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendrierRoute = CalendrierRouteImport.update({
+  id: '/calendrier',
+  path: '/calendrier',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CarteRoute = CarteRouteImport.update({
   id: '/carte',
   path: '/carte',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuideRoute = GuideRouteImport.update({
+  id: '/guide',
+  path: '/guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MessagerieRoute = MessagerieRouteImport.update({
@@ -50,7 +62,9 @@ const VisiteursRoute = VisiteursRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/attractions': typeof AttractionsRoute
+  '/calendrier': typeof CalendrierRoute
   '/carte': typeof CarteRoute
+  '/guide': typeof GuideRoute
   '/messagerie': typeof MessagerieRoute
   '/rapports': typeof RapportsRoute
   '/visiteurs': typeof VisiteursRoute
@@ -58,7 +72,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/attractions': typeof AttractionsRoute
+  '/calendrier': typeof CalendrierRoute
   '/carte': typeof CarteRoute
+  '/guide': typeof GuideRoute
   '/messagerie': typeof MessagerieRoute
   '/rapports': typeof RapportsRoute
   '/visiteurs': typeof VisiteursRoute
@@ -67,7 +83,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/attractions': typeof AttractionsRoute
+  '/calendrier': typeof CalendrierRoute
   '/carte': typeof CarteRoute
+  '/guide': typeof GuideRoute
   '/messagerie': typeof MessagerieRoute
   '/rapports': typeof RapportsRoute
   '/visiteurs': typeof VisiteursRoute
@@ -75,15 +93,31 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/attractions' | '/carte' | '/messagerie' | '/rapports' | '/visiteurs'
+    | '/'
+    | '/attractions'
+    | '/calendrier'
+    | '/carte'
+    | '/guide'
+    | '/messagerie'
+    | '/rapports'
+    | '/visiteurs'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/attractions' | '/carte' | '/messagerie' | '/rapports' | '/visiteurs'
+    | '/'
+    | '/attractions'
+    | '/calendrier'
+    | '/carte'
+    | '/guide'
+    | '/messagerie'
+    | '/rapports'
+    | '/visiteurs'
   id:
     | '__root__'
     | '/'
     | '/attractions'
+    | '/calendrier'
     | '/carte'
+    | '/guide'
     | '/messagerie'
     | '/rapports'
     | '/visiteurs'
@@ -92,7 +126,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AttractionsRoute: typeof AttractionsRoute
+  CalendrierRoute: typeof CalendrierRoute
   CarteRoute: typeof CarteRoute
+  GuideRoute: typeof GuideRoute
   MessagerieRoute: typeof MessagerieRoute
   RapportsRoute: typeof RapportsRoute
   VisiteursRoute: typeof VisiteursRoute
@@ -114,11 +150,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AttractionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calendrier': {
+      id: '/calendrier'
+      path: '/calendrier'
+      fullPath: '/calendrier'
+      preLoaderRoute: typeof CalendrierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/carte': {
       id: '/carte'
       path: '/carte'
       fullPath: '/carte'
       preLoaderRoute: typeof CarteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide': {
+      id: '/guide'
+      path: '/guide'
+      fullPath: '/guide'
+      preLoaderRoute: typeof GuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/messagerie': {
@@ -148,7 +198,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AttractionsRoute: AttractionsRoute,
+  CalendrierRoute: CalendrierRoute,
   CarteRoute: CarteRoute,
+  GuideRoute: GuideRoute,
   MessagerieRoute: MessagerieRoute,
   RapportsRoute: RapportsRoute,
   VisiteursRoute: VisiteursRoute,

@@ -1,8 +1,8 @@
-import { createFileRoute, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
-import { MonthlyVisits, Satisfaction, VisitorsDonut } from "@/components/dashboard/charts";
-import { DashboardHeader, StatCards } from "@/components/dashboard/header";
-import { AttractionHighlights, AttractionsTable, Messages } from "@/components/dashboard/lists";
-import { VisitorChat } from "@/components/dashboard/chat";
+import { useState } from "react";
+import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import { MessageSquareText } from "lucide-react";
+import { BaliHero, TripExplorer } from "@/components/dashboard/explore";
+import { DashboardHeader } from "@/components/dashboard/header";
 import { RightPanel } from "@/components/dashboard/right-panel";
 import { SidebarContent } from "@/components/dashboard/sidebar";
 import { getDashboard } from "@/lib/tourism.functions";
@@ -58,8 +58,17 @@ function DashboardError({ error, reset }: ErrorComponentProps) {
   );
 }
 
+// Tableau de bord principal : photos de Bali, explorateur de voyages
+// (événements, lieux à découvrir) et agenda (calendrier + programme du jour). Les statistiques
+// détaillées restent dans les pages Visiteurs, Attractions, Carte et Rapports.
 function Index() {
   const data = Route.useLoaderData();
+  // Jour choisi depuis une carte d'événement : l'agenda s'y positionne
+  const [focusDay, setFocusDay] = useState<{ day: string; nonce: number }>();
+  const openDay = (day: string) => {
+    setFocusDay({ day, nonce: Date.now() });
+    document.getElementById("agenda")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   return (
     <div className="flex min-h-screen bg-background">
       <aside className="sticky top-0 hidden h-screen w-56 shrink-0 overflow-y-auto border-r bg-card lg:block">
@@ -68,26 +77,19 @@ function Index() {
       <div className="grid min-w-0 flex-1 gap-4 p-4 xl:grid-cols-[minmax(0,1fr)_19rem] xl:items-start">
         <main className="grid min-w-0 gap-4">
           <DashboardHeader today={data.today} alerts={data.alerts} messageCount={data.messages.length} />
-          <StatCards stats={data.stats} />
-          <div className="grid gap-4 md:grid-cols-2">
-            <Satisfaction data={data.satisfaction} />
-            <MonthlyVisits data={data.monthly} />
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)]">
-            <Messages messages={data.messages} events={data.events} today={data.today} />
-            <VisitorsDonut data={data.continents} total={data.stats.visitors} />
-            <div className="md:col-span-2 lg:col-span-1">
-              <AttractionHighlights attractions={data.attractions} topByMode={data.topByMode} />
-            </div>
-          </div>
-          <AttractionsTable attractions={data.attractions} events={data.events} today={data.today} />
+          <BaliHero visits={data.stats.visits} rating={data.stats.avgRating} />
+          <TripExplorer events={data.events} attractions={data.attractions} today={data.today} onSelectDay={openDay} />
         </main>
-        <RightPanel data={data} />
+        <RightPanel data={data} focusDay={focusDay} />
       </div>
-      <VisitorChat
-        defaultVisitorId={data.messages[0]?.from.id ?? 40288}
-        destinations={["Bali", "Malang", "Yogyakarta", ...data.attractions.map((a) => a.name)]}
-      />
+      <Link
+        to="/guide"
+        aria-label="Ouvrir le guide de voyage"
+        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-medium text-primary-foreground shadow-lg hover:bg-primary/90"
+      >
+        <MessageSquareText className="size-4" />
+        Guide de voyage
+      </Link>
     </div>
   );
 }

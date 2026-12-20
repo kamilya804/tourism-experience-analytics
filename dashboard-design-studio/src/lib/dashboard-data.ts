@@ -78,7 +78,15 @@ export type Dashboard = {
   alerts: Alert[];
 };
 
-export const currentUser = { name: "Administrateur", role: "Office du tourisme", initials: "AD" };
+// Utilisateur connecté (profil de démonstration). Photo : Unsplash.
+// Pour mettre votre propre photo, déposez-la dans public/avatars/ et changez "avatar"
+// (par exemple "/avatars/moi.jpg").
+export const currentUser = {
+  name: "Rayan Benali",
+  role: "Visiteur",
+  initials: "RB",
+  avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=160&fit=crop&crop=faces",
+};
 
 const numberFr = new Intl.NumberFormat("fr-FR");
 export const fmt = (n: number) => numberFr.format(n);

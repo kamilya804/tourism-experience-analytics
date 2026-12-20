@@ -89,10 +89,10 @@
   --card-foreground: oklch(0.21 0.02 260);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.21 0.02 260);
-  --primary: oklch(0.52 0.19 262);
+  --primary: #1a4fa3; /* bleu du menu latéral (dégradé #0b2a5b → #1a4fa3) */
   --primary-foreground: oklch(0.99 0 0);
-  --primary-soft: oklch(0.95 0.025 258);
-  --primary-light: oklch(0.72 0.11 258);
+  --primary-soft: #e6eefb;
+  --primary-light: #7fa3e0;
   --success: oklch(0.62 0.13 158);
   --success-soft: oklch(0.95 0.04 160);
   --success-light: oklch(0.8 0.08 162);
@@ -106,7 +106,7 @@
   --destructive-foreground: oklch(0.99 0 0);
   --border: oklch(0.93 0.004 255);
   --input: oklch(0.93 0.004 255);
-  --ring: oklch(0.52 0.19 262);
+  --ring: #1a4fa3;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);

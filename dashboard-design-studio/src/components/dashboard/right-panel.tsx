@@ -1,5 +1,6 @@
-import { useMemo, useState, type FormEvent } from "react";
-import { useRouter } from "@tanstack/react-router";
+import type React from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { Link, useRouter } from "@tanstack/react-router";
 import {
   addDays,
   addMonths,
@@ -12,7 +13,20 @@ import {
   startOfWeek,
 } from "date-fns";
 import { fr } from "date-fns/locale";
-import { CalendarCheck, ChevronLeft, ChevronRight, MapPinned, Plus, Users } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Info,
+  MapPinned,
+  MoreHorizontal,
+  Pencil,
+  Plus,
+  Search,
+  Star,
+  Users,
+} from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -22,7 +36,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  fmtDateUtc,
   modeLabels,
   monthsShort,
   parseDay,
@@ -32,9 +45,10 @@ import {
   type Dashboard,
   type TourEvent,
 } from "@/lib/dashboard-data";
+import { photoFor } from "@/lib/place-photos";
+import { createNote } from "@/lib/calendar.functions";
 import { createEvent } from "@/lib/tourism.functions";
 import { cn } from "@/lib/utils";
-import { Panel, PanelTitle } from "./card";
 
 const weekDays = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
 const dayKey = (d: Date) => format(d, "yyyy-MM-dd");
@@ -160,193 +174,329 @@ function NewEventDialog({
   );
 }
 
-export function RightPanel({ data }: { data: Dashboard }) {
+const AVATAR_COLORS = ["bg-violet-500", "bg-primary", "bg-emerald-500", "bg-rose-500", "bg-amber-500"];
+
+function Section({ title, action, children }: { title: string; action?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <section className="border-t px-5 py-5">
+      <div className="mb-3 flex items-center justify-between">
+        <h3 className="text-[15px] font-semibold text-foreground">{title}</h3>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+// Panneau de droite du tableau de bord, façon « fiche détail » :
+// en-tête (prochain événement), agenda, ajout, programme du jour dépliable,
+// derniers avis en bulles et champ pour laisser une note (enregistrée dans MongoDB).
+export function RightPanel({ data, focusDay }: { data: Dashboard; focusDay?: { day: string; nonce: number } | undefined }) {
+  const router = useRouter();
   const [selected, setSelected] = useState(() => parseDay(data.today));
   const [month, setMonth] = useState(() => startOfMonth(parseDay(data.today)));
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [programmeOpen, setProgrammeOpen] = useState(true);
+  const [note, setNote] = useState("");
+  const [noteState, setNoteState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+
+  useEffect(() => {
+    if (!focusDay) return;
+    const d = parseDay(focusDay.day);
+    setSelected(d);
+    setMonth(startOfMonth(d));
+    setProgrammeOpen(true);
+  }, [focusDay]);
 
   const eventsByDay = useMemo(() => {
     const map = new Map<string, TourEvent[]>();
     for (const e of data.events) map.set(e.date, [...(map.get(e.date) ?? []), e]);
+    for (const list of map.values()) list.sort((a, b) => a.start.localeCompare(b.start));
     return map;
   }, [data.events]);
   const dayEvents = eventsByDay.get(dayKey(selected)) ?? [];
+  const upcoming = useMemo(
+    () =>
+      data.events
+        .filter((e) => e.date >= data.today)
+        .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start)),
+    [data.events, data.today],
+  );
+  const next = upcoming[0];
+  const nextPhoto = next ? (photoFor(next.attraction.name) ?? photoFor(next.attraction.city)) : undefined;
 
-  const recent = [
-    ...[...data.events]
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-      .slice(0, 2)
-      .map((e) => ({
-        key: e.id,
-        icon: CalendarCheck,
-        tone: "primary",
-        parts: [`${visitorName(e.organizer)} `, `a créé l'événement « ${e.title} »`, ` à ${e.attraction.name}.`],
-        time: `Créé le ${fmtDateUtc(e.createdAt, { day: "numeric", month: "long" })}`,
-      })),
-    ...data.latestVisits.slice(0, 3).map((v) => ({
-      key: `v${v.id}`,
-      icon: MapPinned,
-      tone: "success",
-      parts: [
-        `${visitorName(v.user)} (${v.user.country}) `,
-        `a visité ${v.attraction}`,
-        ` (${modeLabels[v.mode]?.toLowerCase()}) et l'a noté ${v.rating}/5.`,
-      ],
-      time: `${monthsShort[v.month - 1]} ${v.year} · dernière visite enregistrée`,
-    })),
-  ];
+  const select = (day: Date) => {
+    setSelected(day);
+    if (!isSameMonth(day, month)) setMonth(startOfMonth(day));
+  };
+
+  async function saveNote(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const text = note.trim();
+    if (!text) return;
+    setNoteState("saving");
+    try {
+      await createNote({ data: { title: text.slice(0, 120), text, date: dayKey(selected), eventId: null, done: false } });
+      setNote("");
+      setNoteState("saved");
+      void router.invalidate();
+    } catch {
+      setNoteState("error");
+    }
+  }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-1">
-      <Panel>
-        <div className="flex items-center justify-between">
-          <h2 className="text-[15px] font-semibold text-foreground first-letter:uppercase">
-            {format(month, "MMMM yyyy", { locale: fr })}
-          </h2>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              aria-label="Mois précédent"
-              onClick={() => setMonth((m) => addMonths(m, -1))}
-              className="rounded-md p-1.5 text-foreground hover:bg-accent"
-            >
+    <aside className="overflow-hidden rounded-md border bg-card shadow-card xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)] xl:overflow-y-auto" aria-label="Agenda et avis">
+      {/* En-tête : prochain événement */}
+      <header className="bg-surface px-5 pb-5 pt-5">
+        <p className="text-[34px] font-bold leading-none tracking-tight text-foreground">
+          {upcoming.length}
+          <span className="ml-2 text-base font-semibold text-muted-foreground">
+            événement{upcoming.length > 1 ? "s" : ""} à venir
+          </span>
+        </p>
+        {next ? (
+          <>
+            <p className="mt-4 text-[15px] font-medium uppercase leading-snug tracking-wide text-foreground">{next.title}</p>
+            <p className="mt-1 text-[13px] text-muted-foreground first-letter:uppercase">
+              {format(parseDay(next.date), "EEE d MMM yyyy", { locale: fr })} · {next.start} – {next.end}
+            </p>
+            <div className="mt-4 flex items-center gap-3">
+              <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted">
+                {nextPhoto ? (
+                  <img src={nextPhoto.thumb || nextPhoto.url} alt="" referrerPolicy="no-referrer" className="size-full object-cover" />
+                ) : (
+                  <MapPinned className="size-4 text-foreground" />
+                )}
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate text-[14px] font-semibold text-foreground">{next.attraction.name}</span>
+                <span className="block text-[11px] text-muted-foreground">{next.attraction.city}, Indonésie</span>
+              </span>
+            </div>
+            <div className="mt-4 flex items-center justify-between border-t pt-4 text-[13px]">
+              <span className="text-muted-foreground">Public / Participants</span>
+              <span className="flex items-center gap-2">
+                <span className="font-medium text-foreground">
+                  {modeLabels[next.audience]} · {next.participants.length + 1}
+                </span>
+                <Link to="/calendrier" aria-label="Modifier dans le calendrier" className="rounded p-1 text-primary hover:bg-accent">
+                  <Pencil className="size-4" />
+                </Link>
+              </span>
+            </div>
+          </>
+        ) : (
+          <p className="mt-3 text-[13px] text-muted-foreground">Aucun événement prévu pour le moment.</p>
+        )}
+      </header>
+
+      {/* Agenda */}
+      <Section
+        title="Agenda"
+        action={
+          <Link to="/calendrier" aria-label="Ouvrir le calendrier complet" className="rounded p-1 text-primary hover:bg-accent">
+            <MoreHorizontal className="size-5" />
+          </Link>
+        }
+      >
+        <div className="rounded-md bg-surface p-3">
+          <div className="flex items-center justify-between">
+            <button type="button" aria-label="Mois précédent" onClick={() => setMonth((m) => addMonths(m, -1))} className="rounded-md p-1 hover:bg-accent">
               <ChevronLeft className="size-4" />
             </button>
-            <button
-              type="button"
-              aria-label="Mois suivant"
-              onClick={() => setMonth((m) => addMonths(m, 1))}
-              className="rounded-md p-1.5 text-foreground hover:bg-accent"
-            >
+            <span className="text-[13px] font-semibold text-foreground first-letter:uppercase">
+              {format(month, "MMMM yyyy", { locale: fr })}
+            </span>
+            <button type="button" aria-label="Mois suivant" onClick={() => setMonth((m) => addMonths(m, 1))} className="rounded-md p-1 hover:bg-accent">
               <ChevronRight className="size-4" />
             </button>
           </div>
-        </div>
-        <div className="mt-4 grid grid-cols-7 gap-y-1 text-center text-[11px]">
-          {weekDays.map((day) => (
-            <span key={day} className="pb-1 text-muted-foreground">
-              {day}
-            </span>
-          ))}
-          {monthDays(month).map((day) => {
-            const isSelected = isSameDay(day, selected);
-            const count = eventsByDay.get(dayKey(day))?.length ?? 0;
-            return (
-              <button
-                key={day.toISOString()}
-                type="button"
-                aria-label={`${format(day, "d MMMM yyyy", { locale: fr })}${count ? `, ${count} événement(s)` : ""}`}
-                aria-pressed={isSelected}
-                onClick={() => {
-                  setSelected(day);
-                  if (!isSameMonth(day, month)) setMonth(startOfMonth(day));
-                }}
-                className={cn(
-                  "relative mx-auto flex size-7 items-center justify-center rounded-sm transition-colors",
-                  isSelected
-                    ? "bg-primary font-medium text-primary-foreground"
-                    : isSameMonth(day, month)
-                      ? "text-foreground hover:bg-accent"
-                      : "text-muted-foreground/60 hover:bg-accent",
-                )}
-              >
-                {format(day, "d")}
-                {count > 0 && (
-                  <span
-                    className={cn(
-                      "absolute bottom-0.5 size-1 rounded-full",
-                      isSelected ? "bg-primary-foreground" : "bg-success",
-                    )}
-                  />
-                )}
-              </button>
-            );
-          })}
+          <div className="mt-2 grid grid-cols-7 gap-y-0.5 text-center text-[11px]">
+            {weekDays.map((d) => (
+              <span key={d} className="pb-1 text-[10px] text-muted-foreground">
+                {d.slice(0, 2)}
+              </span>
+            ))}
+            {monthDays(month).map((day) => {
+              const key = dayKey(day);
+              const isSel = isSameDay(day, selected);
+              const count = eventsByDay.get(key)?.length ?? 0;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-label={`${format(day, "d MMMM yyyy", { locale: fr })}${count ? `, ${count} événement(s)` : ""}`}
+                  aria-pressed={isSel}
+                  onClick={() => {
+                    select(day);
+                    setProgrammeOpen(true);
+                  }}
+                  className={cn(
+                    "mx-auto flex size-7 items-center justify-center rounded-full transition-colors",
+                    isSel
+                      ? "bg-primary font-semibold text-primary-foreground"
+                      : count > 0
+                        ? "bg-primary-soft font-medium text-primary hover:bg-primary/20"
+                        : isSameMonth(day, month)
+                          ? "text-foreground hover:bg-accent"
+                          : "text-muted-foreground/50 hover:bg-accent",
+                    key === data.today && !isSel && "ring-1 ring-primary",
+                  )}
+                >
+                  {format(day, "d")}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="mt-5 border-t pt-5">
-          <div className="flex items-center justify-between">
-            <PanelTitle>Programme</PanelTitle>
-            <button
-              type="button"
-              aria-label="Ajouter un événement"
-              onClick={() => setDialogOpen(true)}
-              className="text-muted-foreground hover:text-foreground"
-            >
-              <Plus className="size-5" strokeWidth={1.6} />
-            </button>
+        {/* Encadré d'information */}
+        <div className="mt-4 flex gap-3 rounded-md bg-surface p-4">
+          <Info className="mt-0.5 size-5 shrink-0 fill-foreground text-surface" />
+          <div className="min-w-0">
+            <p className="text-[14px] font-semibold text-foreground first-letter:uppercase">
+              {format(selected, "EEEE d MMMM", { locale: fr })}
+            </p>
+            <p className="mt-1 text-[12px] leading-snug text-muted-foreground">
+              {dayEvents.length
+                ? `${dayEvents.length} activité${dayEvents.length > 1 ? "s" : ""} prévue${dayEvents.length > 1 ? "s" : ""} ce jour. Le détail est dans le programme ci-dessous.`
+                : "Aucune activité ce jour. Vous pouvez toujours en ajouter une."}
+            </p>
+            <div className="mt-3 flex justify-end">
+              <Link
+                to="/calendrier"
+                className="inline-flex items-center gap-1.5 rounded-md border border-foreground/70 bg-card px-2.5 py-1 text-[12px] text-foreground hover:bg-accent"
+              >
+                <ExternalLink className="size-3.5" /> Voir le planning
+              </Link>
+            </div>
           </div>
-          <p className="mt-0.5 text-[11px] text-muted-foreground first-letter:uppercase">
-            {format(selected, "EEEE d MMMM yyyy", { locale: fr })}
-          </p>
-          {dayEvents.length === 0 && (
-            <p className="mt-4 text-[11px] text-muted-foreground">Aucun événement ce jour.</p>
-          )}
-          <ul className="mt-4 space-y-5">
-            {dayEvents.map((item, i) => (
-              <li key={item.id} className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-3">
-                <p className="text-[10px] leading-snug text-muted-foreground">
-                  {item.start} à
-                  <br />
-                  {item.end}
-                </p>
-                <div className="min-w-0 border-l pl-3">
-                  <p className="text-[13px] font-semibold text-foreground">{item.title}</p>
-                  <span
-                    className={cn(
-                      "mt-1.5 inline-block max-w-full truncate rounded-sm px-1.5 py-0.5 text-[10px] text-foreground",
-                      i % 2 === 0 ? "bg-success-soft" : "bg-primary-soft",
-                    )}
-                  >
-                    {item.attraction.name} · {item.attraction.city}
+        </div>
+
+        {/* Ajout */}
+        <button
+          type="button"
+          onClick={() => setDialogOpen(true)}
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-md border-2 border-dashed border-muted-foreground/40 py-3.5 text-[14px] hover:border-primary/60 hover:bg-primary-soft/40"
+        >
+          <span className="font-semibold text-foreground">Nouvel événement</span>
+          <span className="text-muted-foreground">ou</span>
+          <span className="flex items-center gap-1 font-medium text-primary">
+            <Plus className="size-4" /> Ajouter
+          </span>
+        </button>
+        <p className="my-2 text-center text-[13px] text-muted-foreground">ou</p>
+        <Link
+          to="/calendrier"
+          className="flex w-full items-center justify-center gap-2 rounded-md border border-primary py-1.5 text-[14px] font-medium text-primary hover:bg-primary-soft"
+        >
+          <Search className="size-4" /> Chercher un événement
+        </Link>
+      </Section>
+
+      {/* Programme du jour (dépliable) */}
+      <section className="border-t">
+        <button
+          type="button"
+          aria-expanded={programmeOpen}
+          onClick={() => setProgrammeOpen((o) => !o)}
+          className="flex w-full items-center justify-between px-5 py-4 text-left"
+        >
+          <span className="text-[15px] font-semibold text-foreground">
+            Programme du jour {dayEvents.length > 0 && <span className="text-muted-foreground">({dayEvents.length})</span>}
+          </span>
+          <ChevronDown className={cn("size-5 transition-transform", programmeOpen && "rotate-180")} />
+        </button>
+        {programmeOpen && (
+          <ul className="grid grid-cols-1 gap-2 px-5 pb-5">
+            {dayEvents.length === 0 && <li className="text-[12px] text-muted-foreground">Rien de prévu ce jour.</li>}
+            {dayEvents.map((item) => (
+              <li key={item.id} className="flex min-w-0 items-center gap-3 rounded-md border p-2.5">
+                <span className="w-11 shrink-0 text-right leading-tight">
+                  <span className="block text-[13px] font-bold tabular-nums text-primary">{item.start}</span>
+                  <span className="block text-[10px] tabular-nums text-muted-foreground">{item.end}</span>
+                </span>
+                <span className="h-8 w-1 shrink-0 rounded-full bg-primary/70" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13px] font-medium text-foreground">{item.title}</span>
+                  <span className="flex items-center gap-1 truncate text-[11px] text-muted-foreground">
+                    {item.attraction.name} · <Users className="size-3 shrink-0" /> {item.participants.length + 1}
                   </span>
-                  <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-primary">
-                    <Users className="size-3 shrink-0" />
-                    <span className="truncate">
-                      {modeLabels[item.audience]} · {item.participants.length + 1} participant
-                      {item.participants.length ? "s" : ""}
-                    </span>
-                  </p>
-                </div>
+                </span>
               </li>
             ))}
           </ul>
-        </div>
-      </Panel>
+        )}
+      </section>
 
-      <Panel className="self-start">
-        <div className="flex items-center justify-between gap-3">
-          <PanelTitle>Activités récentes</PanelTitle>
-        </div>
-        <ul className="mt-4 space-y-4">
-          {recent.map((item) => {
-            const Icon = item.icon;
-            return (
-              <li key={item.key} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
-                <span
-                  className={cn(
-                    "flex size-7 items-center justify-center rounded-full text-primary-foreground",
-                    item.tone === "success" ? "bg-success" : "bg-primary",
-                  )}
-                >
-                  <Icon className="size-3.5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[11px] leading-snug text-muted-foreground">
-                    {item.parts[0]}
-                    <span className="font-semibold text-foreground">{item.parts[1]}</span>
-                    {item.parts[2]}
-                  </p>
-                  <p className="mt-1 text-[10px] text-muted-foreground/80">{item.time}</p>
+      {/* Derniers avis, en bulles */}
+      <Section title={`Derniers avis (${Math.min(3, data.latestVisits.length)})`}>
+        <ul className="grid grid-cols-1 gap-3">
+          {data.latestVisits.slice(0, 3).map((v, i) => (
+            <li key={v.id} className="flex min-w-0 items-start gap-2.5">
+              <span
+                className={cn(
+                  "flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white",
+                  AVATAR_COLORS[i % AVATAR_COLORS.length],
+                )}
+              >
+                {v.user.country.slice(0, 2).toUpperCase()}
+              </span>
+              <div className="min-w-0 flex-1 rounded-lg rounded-tl-none bg-primary-soft px-3 py-2">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="truncate text-[12px] font-semibold text-foreground">{visitorName(v.user)}</span>
+                  <span className="shrink-0 text-[11px] text-muted-foreground">
+                    {monthsShort[v.month - 1]} {v.year}
+                  </span>
                 </div>
-              </li>
-            );
-          })}
+                <p className="mt-1 text-[12px] text-foreground">
+                  {v.attraction} — <Star className="inline size-3 -translate-y-px fill-amber-400 text-amber-400" /> {v.rating}/5
+                </p>
+                <p className="text-[11px] text-muted-foreground">
+                  {v.user.country} · {modeLabels[v.mode]?.toLowerCase()}
+                </p>
+              </div>
+            </li>
+          ))}
         </ul>
-      </Panel>
+        <form onSubmit={saveNote} className="mt-4">
+          <textarea
+            value={note}
+            onChange={(e) => {
+              setNote(e.target.value);
+              if (noteState !== "idle") setNoteState("idle");
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                e.currentTarget.form?.requestSubmit();
+              }
+            }}
+            rows={2}
+            maxLength={2000}
+            placeholder="Laisser une note pour ce jour…"
+            aria-label="Laisser une note"
+            className="w-full resize-none rounded-md border bg-card px-3 py-2 text-[13px] text-foreground placeholder:text-muted-foreground"
+          />
+          <p
+            className={cn(
+              "mt-1 text-[11px]",
+              noteState === "error" ? "text-destructive" : noteState === "saved" ? "text-success" : "text-muted-foreground",
+            )}
+          >
+            {noteState === "saving"
+              ? "Enregistrement…"
+              : noteState === "saved"
+                ? "Note enregistrée dans le calendrier."
+                : noteState === "error"
+                  ? "La note n'a pas pu être enregistrée."
+                  : "Entrée pour enregistrer · Maj + Entrée pour aller à la ligne"}
+          </p>
+        </form>
+      </Section>
 
       <NewEventDialog open={dialogOpen} onOpenChange={setDialogOpen} date={selected} attractions={data.attractions} />
-    </div>
+    </aside>
   );
 }
-
