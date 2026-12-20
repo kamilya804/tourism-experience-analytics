@@ -1,0 +1,12 @@
+task,experiment,MAE,RMSE,R2,Accuracy,MacroF1
+rating,E0 baseline (original features),0.7458560090552063,0.9665968652050244,0.01972364154709172,,
+rating,E1 + real attraction geography,0.7458290921440889,0.9662485624049236,0.020429978380890113,,
+rating,E2 + engineered features,0.7189261447664087,0.9330989767566313,0.08649024267307848,,
+rating,S1 + 100% synthetic rows (independent columns),0.7437698170957014,0.9634970689367481,0.02600089061768074,,
+rating,S2 + 100% rule-based synthetic rows -> REAL test,0.7572266618531021,0.9786658390190943,-0.004908738095241949,,
+rating,S2 same model -> SYNTHETIC test (misleading),0.09669653090804477,0.2380769835053247,0.9408136139226408,,
+visit_mode,E0 baseline (original features),,,,0.35707538258076704,0.27801298227924004
+visit_mode,E1 + real attraction geography,,,,0.347534479501228,0.27390676010231074
+visit_mode,E2 + engineered features (user history),,,,0.5377857547704515,0.43676961068441944
+visit_mode,E3 E2 + oversampling minority classes,,,,0.5640468543359154,0.45747296201444365
+visit_mode,S1 + 100% synthetic rows (independent columns),,,,0.34526733421500094,0.26982240444734706

@@ -1,17 +1,32 @@
 [
   {
-    "observation": "Visit demand is concentrated",
-    "evidence": "Top attractions account for a meaningful share of recorded interactions",
-    "business_implication": "Use popularity as a safe cold-start recommendation signal."
+    "observation": "Demand is highly concentrated on a few attractions",
+    "evidence": "The top 3 attractions (Sacred Monkey Forest Sanctuary, Waterbom Bali, Tegalalang Rice Terrace) receive 48.1% of all 52,930 visits.",
+    "business_implication": "Popularity is a safe cold-start signal, but promoting lesser-known sites would spread visitor load."
   },
   {
-    "observation": "Interactions are sparse across users and attractions",
-    "evidence": "User-attraction matrix sparsity is reported in recommendation artifacts",
-    "business_implication": "Use a hybrid approach with content and popularity fallback."
+    "observation": "Visitors are largely satisfied",
+    "evidence": "Average rating 4.16/5; 79.2% of ratings are 4-5 and 6.2% are 1-2. Lowest-rated type: Historic Sites (3.54).",
+    "business_implication": "Focus quality actions on the lowest-rated attraction types rather than on overall satisfaction."
   },
   {
-    "observation": "Visit modes are modeled as a multiclass target",
-    "evidence": "Class counts and macro metrics are retained in classification reports",
-    "business_implication": "Monitor minority-class recall alongside overall accuracy."
+    "observation": "A few origin markets dominate",
+    "evidence": "Australia (25.2%), United Kingdom (12.7%) and United States (11.8%) generate 49.7% of visits.",
+    "business_implication": "Target marketing budgets and language support at these markets first."
+  },
+  {
+    "observation": "Visits are seasonal",
+    "evidence": "Peak month: August (5,026 visits); lowest: February (3,671).",
+    "business_implication": "Plan staffing and pricing around the peak, and run promotions in the low season."
+  },
+  {
+    "observation": "Couples and families are the core segments",
+    "evidence": "Couples 40.8%, Family 28.7%, Friends 20.7%, Solo 8.5%, Business 1.2%.",
+    "business_implication": "Design offers for couples and families; Business travel is too rare to model reliably."
+  },
+  {
+    "observation": "Most visitors appear only once",
+    "evidence": "68.3% of 33,530 visitors have a single recorded visit; 31.7% return.",
+    "business_implication": "Personalised models only help returning visitors; new visitors need popularity-based recommendations."
   }
 ]

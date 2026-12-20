@@ -1,0 +1,155 @@
+CountryId,Country,Latitude,Longitude,osm_name,osm_type
+90,Afghanistan,33.7680065,66.2385139,Afghanistan,country
+146,Albania,41.1793482,19.8824191,Albania,country
+13,Algeria,28.0000272,2.9999825,Algeria,country
+17,Angola,-11.8775768,17.5691241,Angola,country
+52,Argentina,-34.9964963,-64.9672817,Argentina,country
+63,Armenia,40.7696272,44.6736646,Armenia,country
+62,Asia,51.2086975,89.2343748,Asia,continent
+109,Australia,-24.7761086,134.755,Australia,country
+121,Austria,47.59397,14.12456,Austria,country
+136,Azerbaijan,40.3936294,47.7872508,Azerbaijan,country
+30,Bahamas,24.7736546,-78.0000547,Bahamas,archipelago
+75,Bahrain,26.1551249,50.5344606,Bahrain,country
+91,Bangladesh,24.4769288,90.2934413,Bangladesh,country
+31,Barbados,13.1500331,-59.5250305,Barbados,country
+137,Belarus,53.4250605,27.6971358,Belarus,country
+158,Belgium,50.6402809,4.6667145,Belgium,country
+42,Belize,17.1204943,-88.6859028,Belize,country
+92,Bhutan,27.549511,90.5119273,Bhutan,country
+53,Bolivia,-17.0568696,-64.9912286,Bolivia,country
+147,Bosnia and Herzegovina,44.3053476,17.5961467,Bosnia and Herzegovina,country
+18,Botswana,-23.1681782,24.5928742,Botswana,country
+54,Brazil,-10.3333333,-53.2,Brazil,country
+98,Brunei Darussalam,4.4137155,114.5653908,Brunei,country
+148,Bulgaria,42.6073975,25.4856617,Bulgaria,country
+23,Burkina Faso,12.0753083,-1.6880314,Burkina Faso,country
+99,Cambodia,12.5433216,104.8144914,Cambodia,country
+1,Cameroon,4.6125522,13.1535811,Cameroon,country
+48,Canada,61.0666922,-107.991707,Canada,country
+24,Cape Verde,16.0000552,-24.0083947,Cape Verde,country
+2,Chad,15.6134137,19.0156172,Chad,country
+55,Chile,-31.7613365,-71.3187697,Chile,country
+69,China,34.5412252,108.9237067,China,country
+56,Colombia,4.099917,-72.9088133,Colombia,country
+43,Costa Rica,10.2735633,-84.0739102,Costa Rica,country
+122,Croatia,45.3658443,15.6575209,Croatia,country
+33,Cuba,23.0131338,-80.8328748,Cuba,country
+34,Curacao,12.1176488,-68.9309263,"Curacao, Netherlands",country
+76,Cyprus,34.9823018,33.1451285,Cyprus,country
+149,Cyprus,34.9823018,33.1451285,Cyprus,country
+123,Czech Republic,49.7439047,15.3381061,Czechia,country
+141,Denmark,55.670249,10.3333283,Denmark,country
+35,Dominican Republic,19.0974031,-70.3028026,Dominican Republic,country
+100,East Timor,-8.7443169,126.063482,East Timor,country
+57,Ecuador,-1.3397668,-79.3666965,Ecuador,country
+14,Egypt,26.2540493,29.2675469,Egypt,country
+124,Estonia,58.7523778,25.3319078,Estonia,country
+4,Ethiopia,10.2116702,38.6521203,Ethiopia,country
+120,Europe,51.0,10.0,Europe,continent
+110,Fiji,-18.1239696,179.0122737,Fiji,country
+142,Finland,63.2467777,25.9209164,Finland,country
+159,France,46.603354,1.8883335,France,country
+111,French Polynesia,-17.0243749,-144.6434898,"French Polynesia, France",state
+138,Georgia,41.8441368,43.8212482,Georgia,country
+125,Germany,51.1638175,10.4478313,Germany,country
+26,Ghana,8.0300284,-1.0800271,Ghana,country
+36,Grand Cayman,19.3298472,-81.1712216,"Grand Cayman, Cayman Islands",island
+150,Greece,38.9953683,21.9877132,Greece,country
+44,Guatemala,15.5855545,-90.345759,Guatemala,country
+45,Honduras,15.2572432,-86.0755145,Honduras,country
+70,Hong Kong,22.2818333,114.1582831,"Hong Kong, China",city
+126,Hungary,47.1817585,19.5060937,Hungary,country
+143,Iceland,64.9841821,-18.1059013,Iceland,country
+93,India,22.3511148,78.6677428,India,country
+101,Indonesia,-2.4833826,117.8902853,Indonesia,country
+77,Iran,32.6475314,54.5643516,Iran,country
+78,Iraq,33.0955793,44.1749775,Iraq,country
+160,Ireland,52.865196,-7.9794599,Ireland,country
+79,Israel,30.8124247,34.8594762,Israel,country
+151,Italy,42.6384261,12.674297,Italy,country
+37,Jamaica,18.1850507,-77.3947693,Jamaica,country
+71,Japan,36.5748441,139.2394179,Japan,country
+80,Jordan,31.1667049,36.941628,Jordan,country
+64,Kazakhstan,48.1012954,66.7780818,Kazakhstan,country
+5,Kenya,1.4419683,38.4313975,Kenya,country
+81,Kuwait,29.2733964,47.4979476,Kuwait,country
+65,Kyrgyzstan,41.5089324,74.724091,Kyrgyzstan,country
+102,Laos,20.0171109,103.378253,Laos,country
+127,Latvia,56.8406494,24.7537645,Latvia,country
+82,Lebanon,33.8750629,35.843409,Lebanon,country
+83,Libya,26.8234472,18.1236723,Libya,country
+128,Lithuania,55.3500003,23.7499997,Lithuania,country
+129,Luxembourg,49.8158683,6.1296751,Luxembourg,country
+103,Malaysia,4.5693754,102.2656823,Malaysia,country
+94,Maldives,3.7203503,73.2244152,Maldives,country
+152,Malta,35.9311442,14.3951627,Malta,country
+112,Mariana Islands,13.4501175,144.7577088,"Mariana Islands, Chalan Pago-Ordot Municipality, Guam, United States",archipelago
+113,Marshall Islands,8.230817,167.7953224,Marshall Islands,country
+6,Mauritius,-20.2759451,57.5703566,Mauritius,country
+50,Mexico,23.6585116,-102.0077097,Mexico,country
+153,Moldova,47.2879608,28.5670941,Moldova,country
+161,Monaco,43.7323492,7.4276832,Monaco,country
+66,Mongolia,46.8250388,103.8499736,Mongolia,country
+154,Montenegro,42.7755624,19.2022423,Montenegro,country
+15,Morocco,31.1728205,-7.3362482,Morocco,country
+20,Mozambique,-19.302233,34.9144977,Mozambique,country
+104,Myanmar,17.1750495,95.9999652,Myanmar,country
+27,NIGERIA,9.6000359,7.9999721,Nigeria,country
+21,Namibia,-23.2335499,17.3231107,Namibia,country
+95,Nepal,28.3780464,83.9999901,Nepal,country
+162,Netherlands,52.2434979,5.6343227,Netherlands,country
+114,New Caledonia,-20.6378427,161.2117626,New Caledonia (EEZ),maritime
+115,New Zealand,-41.5000831,172.8344077,New Zealand,country
+46,Nicaragua,12.3506436,-85.7841006,Nicaragua,country
+144,Norway,61.1529386,8.7876653,Norway,country
+84,Oman,21.0000287,57.0036901,Oman,country
+96,Pakistan,30.3308401,71.247499,Pakistan,country
+85,Palestine,31.5197847,35.0494777,Palestinian Territories,country
+47,Panama,8.559559,-81.1308434,Panama,country
+116,Papua New Guinea,-5.6816069,144.2489081,Papua New Guinea,country
+58,Peru,-6.8699697,-75.0458515,Peru,country
+105,Philippines,12.7503486,122.7312101,Philippines,country
+130,Poland,52.215933,19.134422,Poland,country
+155,Portugal,39.6621648,-8.1353519,Portugal,country
+38,Puerto Rico,18.2247706,-66.4858295,"Puerto Rico, United States",state
+86,Qatar,25.3336984,51.2295295,Qatar,country
+156,Republic of North Macedonia,41.6171214,21.7168387,North Macedonia,country
+131,Romania,45.9852129,24.6859225,Romania,country
+139,Russia,64.6863136,97.7453061,Russia,country
+3,Rwanda,-2.0002051,30.0003963,Rwanda,country
+87,Saudi Arabia,25.6242618,42.3528328,Saudi Arabia,country
+28,Senegal,14.4750607,-14.4529612,Senegal,country
+132,Serbia,44.1534121,20.55144,Serbia,country
+7,Seychelles,-4.6574977,55.4540146,Seychelles,country
+106,Singapore,1.357107,103.8194992,Singapore,country
+133,Slovakia,48.7411522,19.4528646,Slovakia,country
+134,Slovenia,46.1199444,14.8153333,Slovenia,country
+22,South Africa,-28.8166236,24.991639,South Africa,country
+73,South Korea,36.638392,127.6961188,South Korea,country
+157,Spain,39.3260685,-4.8379791,Spain,country
+97,Sri Lanka,7.5554942,80.7137847,Sri Lanka,country
+39,St Martin / St Maarten,18.0814066,-63.0467131,"Saint Martin, 97150, France",state
+8,Sudan,14.5844444,29.4917691,Sudan,country
+145,Sweden,59.6749712,14.5208584,Sweden,country
+135,Switzerland,46.7985624,8.2319736,Switzerland,country
+74,Taiwan,23.9739374,120.9820179,Taiwan,country
+9,Tanzania,-6.5247123,35.7878438,Tanzania,country
+107,Thailand,14.8971921,100.83273,Thailand,country
+118,Tonga,-19.9160819,-175.202642,Tonga,country
+40,Trinidad and Tobago,10.7466905,-61.0840075,Trinidad and Tobago,country
+16,Tunisia,33.8439408,9.400138,Tunisia,country
+88,Turkey,39.294076,35.2316631,Turkey,country
+41,Turks and Caicos Islands,21.721746,-71.5527809,Turks and Caicos Islands,country
+10,Uganda,1.5333554,32.2166578,Uganda,country
+140,Ukraine,49.4871968,31.2718321,Ukraine,country
+89,United Arab Emirates,24.0002488,53.9994829,United Arab Emirates,country
+163,United Kingdom,54.7023545,-3.2765753,United Kingdom,country
+51,United States,39.7837304,-100.445882,United States,country
+60,Uruguay,-32.8755548,-56.0201525,Uruguay,country
+68,Uzbekistan,41.32373,63.9528098,Uzbekistan,country
+119,Vanuatu,-16.5255069,168.1069154,Vanuatu,country
+108,Vietnam,15.9266657,107.9650855,Vietnam,country
+164,Yemen,16.3471243,47.8915271,Yemen,country
+11,Zambia,-14.5189121,27.5589884,Zambia,country
+12,Zimbabwe,-18.4554963,29.7468414,Zimbabwe,country

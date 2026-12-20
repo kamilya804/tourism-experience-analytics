@@ -1,7 +1,7 @@
 {
-  "model": "random_forest_balanced",
-  "accuracy": 0.35707538258076704,
-  "macro_precision": 0.3220148917694628,
-  "macro_recall": 0.3904355887112715,
-  "macro_f1": 0.27801298227924004
+  "model": "rf_improved_oversampled",
+  "accuracy": 0.4245329573493127,
+  "macro_precision": 0.3182578474744363,
+  "macro_recall": 0.37086323792609044,
+  "macro_f1": 0.30858166089533273
 }

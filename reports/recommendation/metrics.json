@@ -1,0 +1,38 @@
+{
+  "protocol": "last new attraction hidden per visitor; top 5 among unseen attractions",
+  "validation_visitors": 3967,
+  "test_visitors": 3967,
+  "k": 50,
+  "validation_by_k": {
+    "0": {
+      "hit_rate_at_5": 0.6438114444164356,
+      "hit_rate_at_3": 0.45424754222334257,
+      "mrr": 0.4203445221582135
+    },
+    "10": {
+      "hit_rate_at_5": 0.6458280816738089,
+      "hit_rate_at_3": 0.4555079405092009,
+      "mrr": 0.42139629480973845
+    },
+    "50": {
+      "hit_rate_at_5": 0.6425510461305772,
+      "hit_rate_at_3": 0.4547517015376859,
+      "mrr": 0.4217429354858524
+    },
+    "200": {
+      "hit_rate_at_5": 0.621628434585329,
+      "hit_rate_at_3": 0.45576002016637257,
+      "mrr": 0.4196277462399147
+    },
+    "1000": {
+      "hit_rate_at_5": 0.5949079909251324,
+      "hit_rate_at_3": 0.4333249306780943,
+      "mrr": 0.41228998573303316
+    }
+  },
+  "gain_vs_most_visited_hit_rate_at_5": 0.08318628686664986,
+  "gain_95_interval": [
+    0.07159062263675321,
+    0.09478195109654651
+  ]
+}

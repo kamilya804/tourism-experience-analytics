@@ -1,27 +1,33 @@
 {
-  "selected_model": "random_forest",
-  "features": [
-    "VisitYear",
-    "VisitMonth",
+  "selected_model": "rf_improved_features",
+  "categorical_features": [
     "UserContinent",
     "UserRegion",
     "UserCountry",
     "UserCity",
+    "Attraction",
     "AttractionType",
     "AttractionCity",
-    "AttractionCountry",
-    "AttractionRegion",
-    "AttractionContinent"
+    "Season",
+    "VisitMode"
+  ],
+  "numeric_features": [
+    "VisitYear",
+    "VisitMonth",
+    "user_prior_visits",
+    "user_prior_mean_rating",
+    "att_prior_visits",
+    "att_prior_mean_rating"
   ],
   "target": "Rating",
   "random_state": 42,
-  "test_size": 0.2,
+  "split": "temporal: train VisitYear<2018 (38,745 rows), test VisitYear>=2018 (14,185 rows)",
+  "deployment": "selected model refit on all visits after evaluation",
   "metrics": {
-    "model": "random_forest",
-    "MAE": 0.7374432280072681,
-    "MSE": 0.9019240665574495,
-    "RMSE": 0.9496968287603416,
-    "R2": 0.042356594395594804
+    "MAE": 0.8112162864291982,
+    "MSE": 1.0254090319785198,
+    "RMSE": 1.0126248229124744,
+    "R2": 0.03371637696176222
   },
   "application_prediction_behavior": "Clip output to the valid 1 to 5 rating range."
 }

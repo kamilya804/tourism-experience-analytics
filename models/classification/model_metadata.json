@@ -1,26 +1,33 @@
 {
-  "selected_model": "random_forest_balanced",
-  "features": [
-    "VisitYear",
-    "VisitMonth",
+  "selected_model": "rf_improved_oversampled",
+  "categorical_features": [
     "UserContinent",
     "UserRegion",
     "UserCountry",
     "UserCity",
+    "Attraction",
     "AttractionType",
     "AttractionCity",
-    "AttractionCountry",
-    "AttractionRegion",
-    "AttractionContinent"
+    "Season",
+    "user_prior_main_mode"
+  ],
+  "numeric_features": [
+    "VisitYear",
+    "VisitMonth",
+    "user_prior_visits",
+    "user_prior_mean_rating",
+    "att_prior_visits",
+    "att_prior_mean_rating"
   ],
   "target": "VisitMode",
   "random_state": 42,
-  "test_size": 0.2,
+  "split": "temporal: train VisitYear<2018 (38,745 rows), test VisitYear>=2018 (14,185 rows)",
+  "deployment": "selected model refit on all visits after evaluation",
+  "oversampling": true,
   "metrics": {
-    "model": "random_forest_balanced",
-    "accuracy": 0.35707538258076704,
-    "macro_precision": 0.3220148917694628,
-    "macro_recall": 0.3904355887112715,
-    "macro_f1": 0.27801298227924004
+    "accuracy": 0.4245329573493127,
+    "macro_precision": 0.3182578474744363,
+    "macro_recall": 0.37086323792609044,
+    "macro_f1": 0.30858166089533273
   }
 }
