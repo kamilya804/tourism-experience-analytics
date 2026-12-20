@@ -10,13 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AttractionsRouteImport } from './routes/attractions'
 import { Route as CarteRouteImport } from './routes/carte'
 import { Route as MessagerieRouteImport } from './routes/messagerie'
 import { Route as RapportsRouteImport } from './routes/rapports'
+import { Route as VisiteursRouteImport } from './routes/visiteurs'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AttractionsRoute = AttractionsRouteImport.update({
+  id: '/attractions',
+  path: '/attractions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CarteRoute = CarteRouteImport.update({
@@ -34,39 +41,61 @@ const RapportsRoute = RapportsRouteImport.update({
   path: '/rapports',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VisiteursRoute = VisiteursRouteImport.update({
+  id: '/visiteurs',
+  path: '/visiteurs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/attractions': typeof AttractionsRoute
   '/carte': typeof CarteRoute
   '/messagerie': typeof MessagerieRoute
   '/rapports': typeof RapportsRoute
+  '/visiteurs': typeof VisiteursRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/attractions': typeof AttractionsRoute
   '/carte': typeof CarteRoute
   '/messagerie': typeof MessagerieRoute
   '/rapports': typeof RapportsRoute
+  '/visiteurs': typeof VisiteursRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/attractions': typeof AttractionsRoute
   '/carte': typeof CarteRoute
   '/messagerie': typeof MessagerieRoute
   '/rapports': typeof RapportsRoute
+  '/visiteurs': typeof VisiteursRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/carte' | '/messagerie' | '/rapports'
+  fullPaths:
+    '/' | '/attractions' | '/carte' | '/messagerie' | '/rapports' | '/visiteurs'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/carte' | '/messagerie' | '/rapports'
-  id: '__root__' | '/' | '/carte' | '/messagerie' | '/rapports'
+  to:
+    '/' | '/attractions' | '/carte' | '/messagerie' | '/rapports' | '/visiteurs'
+  id:
+    | '__root__'
+    | '/'
+    | '/attractions'
+    | '/carte'
+    | '/messagerie'
+    | '/rapports'
+    | '/visiteurs'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AttractionsRoute: typeof AttractionsRoute
   CarteRoute: typeof CarteRoute
   MessagerieRoute: typeof MessagerieRoute
   RapportsRoute: typeof RapportsRoute
+  VisiteursRoute: typeof VisiteursRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -76,6 +105,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/attractions': {
+      id: '/attractions'
+      path: '/attractions'
+      fullPath: '/attractions'
+      preLoaderRoute: typeof AttractionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/carte': {
@@ -99,14 +135,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RapportsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/visiteurs': {
+      id: '/visiteurs'
+      path: '/visiteurs'
+      fullPath: '/visiteurs'
+      preLoaderRoute: typeof VisiteursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AttractionsRoute: AttractionsRoute,
   CarteRoute: CarteRoute,
   MessagerieRoute: MessagerieRoute,
   RapportsRoute: RapportsRoute,
+  VisiteursRoute: VisiteursRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
