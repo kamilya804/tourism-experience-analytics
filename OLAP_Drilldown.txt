@@ -1,0 +1,22 @@
+[
+  {
+    $group: {
+      _id: {
+        continent: "$attraction.continent",
+        country: "$attraction.country",
+        attraction: "$attraction.name"
+      },
+      visits: { $sum: 1 },
+      avg_rating: { $avg: "$rating" }
+    }
+  },
+  { $match: { visits: { $gte: 100 } } },
+  {
+    $project: {
+      visits: 1,
+      avg_rating: { $round: ["$avg_rating", 2] }
+    }
+  },
+  { $sort: { avg_rating: -1, visits: -1 } },
+  { $limit: 20 }
+]

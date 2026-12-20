@@ -1,0 +1,19 @@
+[
+  {
+    $group: {
+      _id: {
+        continent: "$attraction.continent",
+        year: "$visit.year"
+      },
+      visits: { $sum: 1 },
+      avg_rating: { $avg: "$rating" }
+    }
+  },
+  {
+    $project: {
+      visits: 1,
+      avg_rating: { $round: ["$avg_rating", 2] }
+    }
+  },
+  { $sort: { "_id.continent": 1, "_id.year": 1 } }
+]

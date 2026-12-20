@@ -1,0 +1,22 @@
+[
+  {
+    $match: {
+      "visit.year": 2022,
+      "visit.mode": "Couples"
+    }
+  },
+  {
+    $group: {
+      _id: "$attraction.country",
+      visits: { $sum: 1 },
+      avg_rating: { $avg: "$rating" }
+    }
+  },
+  {
+    $project: {
+      visits: 1,
+      avg_rating: { $round: ["$avg_rating", 2] }
+    }
+  },
+  { $sort: { visits: -1 } }
+]
