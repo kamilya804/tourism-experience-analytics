@@ -18,6 +18,7 @@ import { Route as CompteRouteImport } from './routes/compte'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as MessagerieRouteImport } from './routes/messagerie'
 import { Route as ParametresRouteImport } from './routes/parametres'
+import { Route as PlanifierRouteImport } from './routes/planifier'
 import { Route as RapportsRouteImport } from './routes/rapports'
 import { Route as VisiteursRouteImport } from './routes/visiteurs'
 
@@ -66,6 +67,11 @@ const ParametresRoute = ParametresRouteImport.update({
   path: '/parametres',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlanifierRoute = PlanifierRouteImport.update({
+  id: '/planifier',
+  path: '/planifier',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RapportsRoute = RapportsRouteImport.update({
   id: '/rapports',
   path: '/rapports',
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/guide': typeof GuideRoute
   '/messagerie': typeof MessagerieRoute
   '/parametres': typeof ParametresRoute
+  '/planifier': typeof PlanifierRoute
   '/rapports': typeof RapportsRoute
   '/visiteurs': typeof VisiteursRoute
 }
@@ -100,6 +107,7 @@ export interface FileRoutesByTo {
   '/guide': typeof GuideRoute
   '/messagerie': typeof MessagerieRoute
   '/parametres': typeof ParametresRoute
+  '/planifier': typeof PlanifierRoute
   '/rapports': typeof RapportsRoute
   '/visiteurs': typeof VisiteursRoute
 }
@@ -114,6 +122,7 @@ export interface FileRoutesById {
   '/guide': typeof GuideRoute
   '/messagerie': typeof MessagerieRoute
   '/parametres': typeof ParametresRoute
+  '/planifier': typeof PlanifierRoute
   '/rapports': typeof RapportsRoute
   '/visiteurs': typeof VisiteursRoute
 }
@@ -129,6 +138,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/messagerie'
     | '/parametres'
+    | '/planifier'
     | '/rapports'
     | '/visiteurs'
   fileRoutesByTo: FileRoutesByTo
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/messagerie'
     | '/parametres'
+    | '/planifier'
     | '/rapports'
     | '/visiteurs'
   id:
@@ -155,6 +166,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/messagerie'
     | '/parametres'
+    | '/planifier'
     | '/rapports'
     | '/visiteurs'
   fileRoutesById: FileRoutesById
@@ -169,6 +181,7 @@ export interface RootRouteChildren {
   GuideRoute: typeof GuideRoute
   MessagerieRoute: typeof MessagerieRoute
   ParametresRoute: typeof ParametresRoute
+  PlanifierRoute: typeof PlanifierRoute
   RapportsRoute: typeof RapportsRoute
   VisiteursRoute: typeof VisiteursRoute
 }
@@ -238,6 +251,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParametresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/planifier': {
+      id: '/planifier'
+      path: '/planifier'
+      fullPath: '/planifier'
+      preLoaderRoute: typeof PlanifierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rapports': {
       id: '/rapports'
       path: '/rapports'
@@ -265,6 +285,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuideRoute: GuideRoute,
   MessagerieRoute: MessagerieRoute,
   ParametresRoute: ParametresRoute,
+  PlanifierRoute: PlanifierRoute,
   RapportsRoute: RapportsRoute,
   VisiteursRoute: VisiteursRoute,
 }

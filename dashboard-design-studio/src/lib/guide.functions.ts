@@ -83,7 +83,10 @@ export const askGuideByVoice = createServerFn({ method: "POST" })
 // ---------------------------------------------------------------------------------------
 // TripTalk-AI: itinerary generation (/generate-plan) and live companion chat (/companion/chat)
 
-const DEFAULT_TRIPTALK_URL = "https://jilali21-triptalk-ai.hf.space";
+// API locale (chatbot/batotabot-indonesie/5_api_planificateur, lancée par lancer.ps1), comme la page Guide.
+// Le Space Hugging Face (https://jilali21-triptalk-ai.hf.space) répond, mais sa clé Gemini est désactivée.
+// Pour l'utiliser quand même : définir TRIPTALK_API_URL.
+const DEFAULT_TRIPTALK_URL = "http://127.0.0.1:8000";
 const tripBase = () => (process.env["TRIPTALK_API_URL"] ?? DEFAULT_TRIPTALK_URL).replace(/\/$/, "");
 const tripFile = (path: unknown) =>
   typeof path === "string" && path ? `${tripBase()}/${path.replace(/^\//, "")}` : null;

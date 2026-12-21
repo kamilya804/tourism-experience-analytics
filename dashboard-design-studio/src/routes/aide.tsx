@@ -20,7 +20,7 @@ const faq: { q: string; a: string; to?: "/guide" | "/calendrier" | "/messagerie"
   },
   {
     q: "Comment fonctionne le Guide Indonésie ?",
-    a: "C'est un assistant IA : il cherche les fiches du dataset les plus proches de votre question (base ChromaDB), puis Gemini rédige la réponse en citant ces chiffres. L'onglet « Planifier un voyage » propose un itinéraire jour par jour.",
+    a: "C'est un assistant IA : il cherche les fiches du dataset les plus proches de votre question (base ChromaDB), puis Gemini rédige la réponse en citant ces chiffres. La page « Planifier un voyage » classe d'abord les attractions avec notre modèle (visiteurs similaires, style, risque de déception), puis l'IA en tire un itinéraire jour par jour.",
     to: "/guide",
     link: "Ouvrir le guide",
   },

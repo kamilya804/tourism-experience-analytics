@@ -14,7 +14,23 @@ const nowHHmm = () => {
   return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 };
 
-export function TripPlanner({ visitorId, destinations }: { visitorId: number | null; destinations: string[] }) {
+export type TripPlannerDefaults = {
+  destination?: string;
+  travelType?: string | undefined;
+  days?: number;
+  /** Texte ajouté aux préférences à l'envoi (ex. attractions retenues par le classement ML). */
+  extraPreferences?: string;
+};
+
+export function TripPlanner({
+  visitorId,
+  destinations,
+  defaults,
+}: {
+  visitorId: number | null;
+  destinations: string[];
+  defaults?: TripPlannerDefaults;
+}) {
   const [plan, setPlan] = useState<TripPlan | null>(null);
   const [planning, setPlanning] = useState(false);
   const [planError, setPlanError] = useState<string | null>(null);
@@ -45,7 +61,10 @@ export function TripPlanner({ visitorId, destinations }: { visitorId: number | n
           travelType: String(f.get("travelType")),
           ecoAccommodation: f.get("ecoAccommodation") === "on",
           ecoTransport: f.get("ecoTransport") === "on",
-          preferences: String(f.get("preferences") ?? ""),
+          preferences: [defaults?.extraPreferences ?? "", String(f.get("preferences") ?? "").trim()]
+            .filter(Boolean)
+            .join("\n")
+            .slice(0, 500),
         },
       });
       setPlan(result);
@@ -105,7 +124,7 @@ export function TripPlanner({ visitorId, destinations }: { visitorId: number | n
         </p>
         <label className="grid gap-1">
           Destination
-          <input name="destination" required minLength={2} list="trip-destinations" defaultValue="Bali" className={field} />
+          <input name="destination" required minLength={2} list="trip-destinations" defaultValue={defaults?.destination ?? "Bali"} className={field} />
           <datalist id="trip-destinations">
             {destinations.map((d) => (
               <option key={d} value={d} />
@@ -115,7 +134,7 @@ export function TripPlanner({ visitorId, destinations }: { visitorId: number | n
         <div className="grid grid-cols-3 gap-2">
           <label className="grid gap-1">
             Jours
-            <input name="days" type="number" min={1} max={21} defaultValue={3} required className={field} />
+            <input name="days" type="number" min={1} max={21} defaultValue={defaults?.days ?? 3} required className={field} />
           </label>
           <label className="grid gap-1">
             Budget
@@ -127,7 +146,7 @@ export function TripPlanner({ visitorId, destinations }: { visitorId: number | n
           </label>
           <label className="grid gap-1">
             Style
-            <select name="travelType" className={field}>
+            <select name="travelType" defaultValue={defaults?.travelType} className={field}>
               {travelTypes.map((t) => (
                 <option key={t}>{t}</option>
               ))}

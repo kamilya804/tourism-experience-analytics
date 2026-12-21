@@ -15,3 +15,11 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 });
+
+describe("Route /planifier", () => {
+  it("est reconnue par le routeur", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/planifier").at(-1)?.routeId).toBe("/planifier");
+  });
+});

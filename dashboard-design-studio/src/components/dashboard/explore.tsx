@@ -102,8 +102,7 @@ export function BaliHero({ visits, rating }: { visits: number; rating: number })
               <Compass className="size-4" /> Demander au guide
             </Link>
             <Link
-              to="/guide"
-              search={{ onglet: "plan" }}
+              to="/planifier"
               className="inline-flex items-center gap-2 rounded-md border border-white/60 px-3 py-2 text-xs font-semibold text-white hover:bg-white/10"
             >
               <CalendarDays className="size-4" /> Planifier un voyage

@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batotabot Indonésie — Guide voyage fondé sur les données</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f7f1e8;
+    --sand-2: #efe5d6;
+    --card: #fffdf9;
+    --ink: #2b2420;
+    --muted: #7a6d62;
+    --line: #e6dccd;
+    --terracotta: #c2562e;
+    --terracotta-dark: #9e4322;
+    --lagoon: #00897b;          /* couleur des barres : validée (contraste ≥ 3:1) */
+    --lagoon-dark: #00695f;
+    --saffron: #e0a63a;
+    --gold-tint: #fbefd5;
+    --shadow: 0 10px 30px -12px rgba(60, 40, 20, .25);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  button { font: inherit; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background-color: var(--sand);
+    /* motif batik « kawung » discret */
+    background-image:
+      radial-gradient(ellipse 9px 14px at 50% 0, rgba(194,86,46,.07) 98%, transparent 100%),
+      radial-gradient(ellipse 9px 14px at 50% 100%, rgba(194,86,46,.07) 98%, transparent 100%),
+      radial-gradient(ellipse 14px 9px at 0 50%, rgba(0,137,123,.06) 98%, transparent 100%),
+      radial-gradient(ellipse 14px 9px at 100% 50%, rgba(0,137,123,.06) 98%, transparent 100%),
+      radial-gradient(circle at 50% 50%, rgba(224,166,58,.12) 2px, transparent 2.5px);
+    background-size: 44px 44px;
+    display: flex; flex-direction: column;
+  }
+
+  /* ---------- En-tête ---------- */
+  header { position: sticky; top: 0; z-index: 20; background: rgba(255, 253, 249, .86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .header-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 14px; padding: 14px 20px; }
+  .logo { width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: linear-gradient(135deg, var(--terracotta), var(--saffron)); display: grid; place-items: center; box-shadow: var(--shadow); }
+  .brand h1 { font-family: "Cormorant Garamond", serif; font-size: 26px; font-weight: 700; line-height: 1; letter-spacing: .3px; }
+  .brand h1 em { font-style: italic; color: var(--terracotta); font-weight: 600; }
+  .brand p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .status { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); padding: 6px 12px; border-radius: 999px; background: var(--sand); border: 1px solid var(--line); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #bbb; }
+  .dot.ok { background: #2e9e5b; box-shadow: 0 0 0 4px rgba(46,158,91,.15); }
+  .dot.ko { background: #d33; box-shadow: 0 0 0 4px rgba(221,51,51,.15); }
+  .icon-btn { border: 1px solid var(--line); background: var(--card); height: 36px; padding: 0 12px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
+  .icon-btn:hover { color: var(--ink); border-color: var(--terracotta); }
+  .settings { max-width: 960px; margin: 0 auto; padding: 0 20px 14px; display: none; gap: 12px; flex-wrap: wrap; }
+  .settings.open { display: flex; }
+  .settings label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  .settings input { font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); min-width: 240px; }
+
+  /* ---------- Conversation ---------- */
+  main { flex: 1; overflow-y: auto; scroll-behavior: smooth; }
+  .chat { max-width: 960px; margin: 0 auto; padding: 28px 20px 40px; display: flex; flex-direction: column; gap: 26px; }
+
+  .welcome { text-align: center; padding: 30px 0 6px; animation: rise .6s ease both; }
+  .welcome .eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--terracotta); font-weight: 600; }
+  .welcome h2 { font-family: "Cormorant Garamond", serif; font-size: 44px; font-weight: 600; line-height: 1.1; margin-top: 8px; }
+  .welcome h2 span { color: var(--terracotta); font-style: italic; }
+  .welcome > p { color: var(--muted); margin: 12px auto 26px; max-width: 560px; line-height: 1.65; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 760px; margin: 0 auto 28px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 10px; box-shadow: var(--shadow); }
+  .stat .v { font-family: "Cormorant Garamond", serif; font-size: 30px; font-weight: 700; line-height: 1; }
+  .stat .l { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  .destinations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 26px; text-align: left; }
+  .dest {
+    position: relative; overflow: hidden; border: none; cursor: pointer; border-radius: 20px; min-height: 190px;
+    padding: 18px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; text-align: left;
+    box-shadow: var(--shadow); transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s;
+  }
+  .dest:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -16px rgba(60,40,20,.45); }
+  .dest svg.art { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .dest:hover svg.art { transform: scale(1.06); }
+  .dest::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,10,5,.55), transparent 60%); }
+  .dest > div { position: relative; z-index: 1; }
+  .dest .d-name { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 700; line-height: 1; }
+  .dest .d-meta { font-size: 12.5px; opacity: .92; margin-top: 6px; }
+  .dest .d-badge { position: absolute; top: 14px; right: 14px; z-index: 1; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.92); color: var(--ink); padding: 4px 10px; border-radius: 999px; }
+  .dest.bali { background: linear-gradient(160deg, #f6b15c, #e46b4a 55%, #b4416a); }
+  .dest.yogya { background: linear-gradient(160deg, #d9a066, #a8572f 60%, #6e3220); }
+  .dest.malang { background: linear-gradient(160deg, #7fc6b3, #2d8a78 55%, #1d4f4a); }
+
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .chip { font-size: 14px; cursor: pointer; padding: 10px 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--ink); transition: all .2s; }
+  .chip:hover { border-color: var(--terracotta); color: var(--terracotta); transform: translateY(-2px); box-shadow: var(--shadow); }
+
+  .msg { display: flex; gap: 12px; animation: rise .4s ease both; }
+  .msg.user { justify-content: flex-end; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg, var(--terracotta), var(--saffron)); display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 14px; }
+  .bubble-user { max-width: 75%; background: var(--lagoon-dark); color: #fff; padding: 12px 18px; border-radius: var(--radius) var(--radius) 4px var(--radius); line-height: 1.5; box-shadow: var(--shadow); }
+  .bot-card { flex: 1; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 4px var(--radius) var(--radius) var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .bot-text { padding: 20px 24px; line-height: 1.75; font-size: 15.5px; }
+  .bot-text p + p { margin-top: 12px; }
+  .bot-text h4 { font-family: "Cormorant Garamond", serif; font-size: 21px; font-weight: 700; color: var(--terracotta-dark); margin: 18px 0 6px; }
+  .bot-text h4:first-child { margin-top: 0; }
+  .bot-text hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); margin: 16px 0; }
+  .bot-text ul, .bot-text ol { margin: 6px 0 6px 22px; }
+  .bot-text li { margin: 5px 0; }
+  .bot-text li::marker { color: var(--saffron); font-weight: 600; }
+  /* recommandations : une carte légère par lieu */
+  .bot-text ul.recos, .bot-text ol.recos { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
+  .bot-text .recos li { margin: 0; padding: 12px 16px 12px 18px; background: var(--sand); border-radius: 12px; border-left: 3px solid var(--saffron); line-height: 1.65; }
+  .bot-text .recos .place { display: block; font-family: "Cormorant Garamond", serif; font-size: 19px; font-weight: 700; color: var(--terracotta-dark); line-height: 1.25; margin-bottom: 2px; }
+  /* chiffres mis en valeur : texte à l'encre, accent en fond */
+  .num { background: var(--gold-tint); border-radius: 6px; padding: 1px 5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .sources { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 0 24px 18px; }
+  .sources .lbl { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px; color: var(--muted); margin-right: 4px; }
+  .src { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 5px 11px; border-radius: 999px; background: var(--sand); border: 1px solid var(--line); }
+  .src i { font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--terracotta-dark); }
+  .bot-footer { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 24px; border-top: 1px solid var(--line); background: var(--sand); font-size: 12.5px; color: var(--muted); }
+  .bot-footer audio { height: 34px; flex: 1; min-width: 220px; }
+  .timing { margin-left: auto; white-space: nowrap; }
+  .error-card { padding: 16px 20px; color: #a32; background: #fdf0ec; }
+  .typing { display: flex; gap: 6px; padding: 20px 24px; align-items: center; color: var(--muted); font-size: 14px; }
+  .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); animation: bounce 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; margin-right: 8px; }
+
+  /* ---------- Saisie ---------- */
+  .composer-wrap { position: sticky; bottom: 0; background: linear-gradient(to top, var(--sand) 65%, transparent); padding: 16px 20px 22px; }
+  form.composer { max-width: 960px; margin: 0 auto; display: flex; gap: 10px; align-items: flex-end; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 8px 8px 8px 20px; box-shadow: var(--shadow); transition: border-color .2s, box-shadow .2s; }
+  form.composer:focus-within { border-color: var(--terracotta); box-shadow: 0 0 0 4px rgba(194,86,46,.12), var(--shadow); }
+  textarea { flex: 1; border: none; outline: none; resize: none; background: transparent; font: inherit; font-size: 15.5px; line-height: 1.5; padding: 9px 0; max-height: 160px; }
+  .send { width: 44px; height: 44px; border-radius: 16px; border: none; cursor: pointer; background: var(--terracotta); color: #fff; display: grid; place-items: center; transition: background .2s, transform .15s; }
+  .send:hover { background: var(--terracotta-dark); } .send:active { transform: scale(.94); }
+  .send:disabled { background: #cdbfb2; cursor: not-allowed; }
+  .hint { max-width: 960px; margin: 8px auto 0; text-align: center; font-size: 12px; color: var(--muted); }
+
+  /* ---------- Panneau statistiques (coulissant) ---------- */
+  .backdrop { position: fixed; inset: 0; background: rgba(30,20,12,.35); backdrop-filter: blur(3px); z-index: 30; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .backdrop.open { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 92vw); z-index: 31; background: var(--card); box-shadow: -20px 0 50px -20px rgba(40,25,10,.4); transform: translateX(100%); transition: transform .32s cubic-bezier(.2,.7,.2,1); display: flex; flex-direction: column; }
+  .drawer.open { transform: none; }
+  .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px 14px; border-bottom: 1px solid var(--line); }
+  .drawer-head h3 { font-family: "Cormorant Garamond", serif; font-size: 26px; font-weight: 700; }
+  .drawer-head p { font-size: 12.5px; color: var(--muted); }
+  .drawer-body { overflow-y: auto; padding: 18px 22px 26px; display: flex; flex-direction: column; gap: 22px; }
+  .close { border: none; background: var(--sand); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; color: var(--muted); display: grid; place-items: center; }
+  .close:hover { color: var(--ink); }
+  .d-title { font-family: "Cormorant Garamond", serif; font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+  .satis { display: flex; align-items: center; gap: 14px; background: var(--sand); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .satis .v { font-family: "Cormorant Garamond", serif; font-size: 30px; font-weight: 700; }
+  .satis .l { font-size: 12px; color: var(--muted); }
+  .meter { flex: 1; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .meter > div { height: 100%; background: var(--lagoon); border-radius: 4px; }
+
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .seg { display: inline-flex; background: var(--sand); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .seg button { border: none; background: none; cursor: pointer; padding: 5px 10px; border-radius: 7px; font-size: 12.5px; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 500; }
+  .bars { display: flex; flex-direction: column; gap: 2px; }
+  .bar-row { display: grid; gap: 5px; padding: 7px 8px; border-radius: 9px; cursor: pointer; border: none; background: none; text-align: left; width: 100%; }
+  .bar-row:hover, .bar-row:focus-visible { background: var(--sand); outline: none; }
+  .bar-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+  .bar-head .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-head .val { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .track { height: 8px; }
+  .fill { height: 100%; background: var(--lagoon); border-radius: 0 4px 4px 0; transition: width .45s cubic-bezier(.2,.7,.2,1); }
+  .bar-row:hover .fill { background: var(--lagoon-dark); }
+  .chart-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+  details.table-view summary { font-size: 12.5px; color: var(--terracotta-dark); cursor: pointer; margin-top: 8px; }
+  details.table-view table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  details.table-view th, details.table-view td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  details.table-view .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .tooltip { position: fixed; z-index: 60; pointer-events: none; background: var(--ink); color: #fff; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.5; box-shadow: var(--shadow); opacity: 0; transition: opacity .12s; max-width: 260px; }
+  .tooltip .muted { color: #cbbfb4; }
+
+  /* ================= Onglets Guide / Planifier ================= */
+  .tabs { display: inline-flex; background: var(--sand); border: 1px solid var(--line); border-radius: 12px; padding: 3px; margin-left: 10px; }
+  .tabs button { border: none; background: none; cursor: pointer; padding: 7px 14px; border-radius: 9px; font-size: 13.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+  .tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 0 1px 4px rgba(60,40,20,.15); }
+  .status .sep { width: 1px; height: 14px; background: var(--line); }
+  [hidden] { display: none !important; }
+
+  /* ================= Planificateur (TripTalk AI) ================= */
+  .planner { max-width: 960px; margin: 0 auto; padding: 28px 20px 60px; display: flex; flex-direction: column; gap: 24px; }
+  .planner .welcome { padding-top: 18px; }
+  .plan-form { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; animation: rise .5s ease both; }
+  .field { display: grid; gap: 8px; }
+  .field.full { grid-column: 1 / -1; }
+  .field > label, .field > .lab { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .field input[type=text], .field textarea { font: inherit; font-size: 15px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--sand); outline: none; transition: border-color .2s, box-shadow .2s; }
+  .field textarea { resize: vertical; min-height: 70px; }
+  .field input[type=text]:focus, .field textarea:focus { border-color: var(--terracotta); box-shadow: 0 0 0 4px rgba(194,86,46,.1); background: var(--card); }
+  .quick-dest { display: flex; gap: 6px; flex-wrap: wrap; }
+  .quick-dest button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 11px; font-size: 12.5px; cursor: pointer; color: var(--muted); }
+  .quick-dest button:hover { border-color: var(--terracotta); color: var(--terracotta); }
+  .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--sand); width: fit-content; }
+  .stepper button { width: 42px; height: 44px; border: none; background: none; cursor: pointer; font-size: 20px; color: var(--terracotta); }
+  .stepper output { min-width: 86px; text-align: center; font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 700; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; align-content: flex-start; }
+  .pills button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 14px; font-size: 13.5px; cursor: pointer; transition: all .15s; color: var(--ink); }
+  .pills button:hover { border-color: var(--terracotta); }
+  .pills button[aria-pressed="true"] { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+  .toggles { display: flex; flex-wrap: wrap; gap: 10px; }
+  .toggle { display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--sand); cursor: pointer; font-size: 13.5px; user-select: none; }
+  .toggle input { appearance: none; width: 34px; height: 20px; border-radius: 999px; background: #d9cfc1; position: relative; cursor: pointer; transition: background .2s; flex-shrink: 0; }
+  .toggle input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .toggle input:checked { background: var(--lagoon); }
+  .toggle input:checked::after { transform: translateX(14px); }
+  .enrich { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; background: var(--gold-tint); border: 1px solid #f0dcae; font-size: 13.5px; line-height: 1.5; }
+  .enrich b { font-weight: 600; }
+  .form-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+  .btn-primary { border: none; cursor: pointer; background: linear-gradient(135deg, var(--terracotta), #d9763f); color: #fff; padding: 14px 26px; border-radius: 14px; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 24px -10px rgba(194,86,46,.7); transition: transform .15s, filter .2s; }
+  .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn-primary:disabled { filter: grayscale(.6); cursor: wait; transform: none; }
+  .btn-ghost { border: 1px solid var(--line); background: var(--card); cursor: pointer; padding: 9px 14px; border-radius: 11px; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px; color: var(--ink); text-decoration: none; }
+  .btn-ghost:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+  .progress { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); display: grid; gap: 14px; animation: rise .4s ease both; }
+  .step { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14.5px; transition: color .3s; }
+  .step .ic { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; flex-shrink: 0; transition: all .3s; }
+  .step.active { color: var(--ink); }
+  .step.active .ic { border-color: var(--saffron); border-top-color: transparent; animation: spin 1s linear infinite; }
+  .step.done { color: var(--ink); }
+  .step.done .ic { border-color: var(--lagoon); background: var(--lagoon); }
+  .step.done .ic::after { content: ""; width: 9px; height: 5px; border: 2px solid #fff; border-top: none; border-right: none; transform: rotate(-45deg) translate(1px, -1px); }
+  .step.skip { opacity: .45; }
+
+  /* ================= Galerie photos (Unsplash) ================= */
+  .gallery { display: grid; gap: 6px; padding: 6px; height: 330px; background: var(--card); }
+  .gallery.n1 { grid-template-columns: 1fr; }
+  .gallery.n2 { grid-template-columns: 1fr 1fr; }
+  .gallery.n3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+  .gallery.n3 .tile:first-child { grid-row: 1 / 3; }
+  .gallery.n4 { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .gallery.n4 .tile:nth-child(1) { grid-row: 1 / 3; }
+  .gallery.n4 .tile:nth-child(2) { grid-column: 2 / 4; }
+  .tile { position: relative; overflow: hidden; cursor: zoom-in; border-radius: 12px; background: var(--sand-2); outline: none; }
+  .tile:focus-visible { box-shadow: 0 0 0 3px var(--terracotta); }
+  .tile::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); background-size: 200% 100%; animation: shimmer 1.3s infinite; }
+  .tile.loaded::before { display: none; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transform: scale(1.04); transition: opacity .6s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .tile.loaded img { opacity: 1; transform: scale(1); }
+  .tile:hover img { transform: scale(1.07); }
+  .tile .overlay { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 4px; padding: 12px;
+    background: linear-gradient(to top, rgba(20,12,6,.62), transparent 55%); color: #fff; }
+  .place-tag { font-family: "Cormorant Garamond", serif; font-size: 18px; font-weight: 700; line-height: 1.1; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
+  .gallery.n4 .tile:nth-child(n+3) .place-tag, .gallery.n3 .tile:nth-child(n+2) .place-tag { font-size: 15px; }
+  .credit { font-size: 10.5px; opacity: 0; transform: translateY(4px); transition: all .25s; }
+  .tile:hover .credit, .tile:focus-visible .credit { opacity: .92; transform: none; }
+  .credit a, .lb-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+  .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(18,12,8,.93); backdrop-filter: blur(8px); display: none; flex-direction: column; align-items: center; justify-content: center; animation: fade .25s ease; }
+  .lightbox.open { display: flex; }
+  .lb-stage { position: relative; width: 100%; flex: 1; display: grid; place-items: center; padding: 60px 80px 6px; min-height: 0; }
+  .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: zoomIn .35s cubic-bezier(.2,.7,.2,1); }
+  .lb-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer; background: rgba(255,255,255,.12); color: #fff; display: grid; place-items: center; transition: background .2s; }
+  .lb-btn:hover { background: rgba(255,255,255,.25); }
+  .lb-prev { left: 18px; } .lb-next { right: 18px; }
+  .lb-close { position: absolute; top: 16px; right: 18px; transform: none; width: 44px; height: 44px; }
+  .lb-counter { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.75); font-size: 14px; letter-spacing: 1px; }
+  .lb-caption { color: #fff; text-align: center; padding: 10px 20px 0; display: grid; gap: 3px; max-width: 720px; }
+  .lb-caption strong { font-family: "Cormorant Garamond", serif; font-size: 24px; font-weight: 700; }
+  .lb-alt { font-size: 13.5px; color: rgba(255,255,255,.8); }
+  .lb-credit { font-size: 12px; color: rgba(255,255,255,.65); }
+  .lb-thumbs { display: flex; gap: 8px; padding: 12px 16px 20px; }
+  .lb-thumbs button { width: 72px; height: 52px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; padding: 0; cursor: pointer; opacity: .5; transition: all .2s; background: none; }
+  .lb-thumbs button.active { opacity: 1; border-color: var(--saffron); }
+  .lb-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes zoomIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+  @media (max-width: 720px) { .gallery { height: 240px; } .lb-stage { padding: 60px 10px 6px; } }
+
+  #planOut { display: flex; flex-direction: column; gap: 20px; }
+  #planOut:empty { display: none; }
+  .plan-hero { position: relative; overflow: hidden; border-radius: 24px; padding: 30px 28px; color: #fff; background: linear-gradient(140deg, #c2562e, #d9763f 45%, #00897b); box-shadow: var(--shadow); animation: rise .5s ease both; }
+  .plan-hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,.12) 2px, transparent 2.5px); background-size: 26px 26px; }
+  .plan-hero > * { position: relative; }
+  .plan-hero .eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .85; }
+  .plan-hero h2 { font-family: "Cormorant Garamond", serif; font-size: 42px; font-weight: 700; line-height: 1.05; margin: 6px 0 14px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badges span { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); padding: 5px 12px; border-radius: 999px; font-size: 13px; backdrop-filter: blur(4px); }
+  .plan-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+  .plan-actions .btn-ghost { background: rgba(255,255,255,.95); border-color: transparent; }
+  .plan-actions audio { height: 38px; flex: 1; min-width: 220px; border-radius: 999px; }
+
+  .timeline { position: relative; display: grid; gap: 16px; padding-left: 26px; }
+  .timeline::before { content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--saffron), var(--terracotta), var(--lagoon)); border-radius: 2px; opacity: .5; }
+  .day { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 20px 22px 18px 34px; margin-left: 18px; animation: rise .45s ease both; }
+  .day .num-badge { position: absolute; left: -26px; top: 16px; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--terracotta), var(--saffron)); color: #fff; display: grid; place-items: center; font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 700; box-shadow: 0 0 0 5px var(--sand); }
+  .day h3 { font-family: "Cormorant Garamond", serif; font-size: 24px; font-weight: 700; line-height: 1.2; }
+  .day .kicker { font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 2px; }
+  .rich { line-height: 1.75; font-size: 15px; margin-top: 8px; }
+  .rich p + p { margin-top: 10px; }
+  .rich strong { color: var(--terracotta-dark); font-weight: 600; }
+  .rich ul { margin: 8px 0 8px 20px; } .rich li { margin: 4px 0; } .rich li::marker { color: var(--saffron); }
+  .rich h4 { font-family: "Cormorant Garamond", serif; font-size: 19px; margin: 12px 0 4px; }
+  .extra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .extra { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; box-shadow: var(--shadow); border-top: 4px solid var(--saffron); animation: rise .45s ease both; }
+  .extra.tips { border-top-color: var(--lagoon); }
+  .extra h3 { font-family: "Cormorant Garamond", serif; font-size: 23px; font-weight: 700; }
+
+  .companion { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; animation: rise .45s ease both; }
+  .companion-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--sand); }
+  .companion-head h3 { font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 700; }
+  .companion-head p { font-size: 12.5px; color: var(--muted); }
+  .companion-head .toggle { margin-left: auto; background: var(--card); }
+  .c-msgs { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; max-height: 420px; overflow-y: auto; }
+  .c-msgs:empty::before { content: "Posez une question sur votre voyage : « Où manger maintenant ? », « Je suis en retard, que modifier ? »…"; color: var(--muted); font-size: 14px; font-style: italic; }
+  .c-msg { max-width: 82%; padding: 10px 15px; border-radius: 16px; line-height: 1.6; font-size: 14.5px; animation: rise .3s ease both; }
+  .c-msg.user { align-self: flex-end; background: var(--lagoon-dark); color: #fff; border-bottom-right-radius: 4px; }
+  .c-msg.bot { align-self: flex-start; background: var(--sand); border-bottom-left-radius: 4px; }
+  .c-msg.bot strong { color: var(--terracotta-dark); }
+  .c-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+  .c-form input { flex: 1; font: inherit; font-size: 14.5px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--sand); outline: none; }
+  .c-form input:focus { border-color: var(--terracotta); background: var(--card); }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 720px) {
+    .tabs button span { display: none; }
+    .plan-form, .extra-grid { grid-template-columns: 1fr; }
+    .plan-hero h2 { font-size: 32px; }
+  }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .5; } 40% { transform: translateY(-6px); opacity: 1; } }
+
+  @media (max-width: 720px) {
+    .brand p, .status span, .icon-btn span { display: none; }
+    .welcome h2 { font-size: 34px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .destinations { grid-template-columns: 1fr; }
+    .dest { min-height: 130px; }
+    .bot-text { padding: 16px 18px; }
+    .bubble-user { max-width: 88%; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo" aria-hidden="true">
+      <!-- silhouette de temple balinais -->
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M12 2v2M8 7h8l-1.5-3h-5zM6 11h12l-2-4H8zM4 16h16l-2-5H6zM3 21h18M6 21v-5M18 21v-5M10 21v-3h4v3"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <h1>Batotabot <em>Indonésie</em></h1>
+      <p>Guide voyage fondé sur 52 930 avis réels</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Mode">
+      <button role="tab" aria-selected="true" data-view="guide">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.9A8 8 0 1 1 21 12z"/></svg><span>Guide</span>
+      </button>
+      <button role="tab" aria-selected="false" data-view="planner">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Planifier</span>
+      </button>
+    </div>
+    <div class="status" title="État des API (Guide : Batotabot, Plan : TripTalk AI)">
+      <div class="dot" id="statusDot"></div><span id="statusText">Guide</span>
+      <i class="sep"></i>
+      <div class="dot" id="statusDot2"></div><span id="statusText2">Plan</span>
+    </div>
+    <button class="icon-btn" id="statsBtn" aria-label="Voir les statistiques">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques</span>
+    </button>
+    <button class="icon-btn" id="settingsBtn" aria-label="Paramètres">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8L7 17M17 7l2.8-2.8"/></svg>
+    </button>
+  </div>
+  <div class="settings" id="settings">
+    <label>URL de l'API <input id="apiUrl" value="http://127.0.0.1:7860"></label>
+    <label>API TripTalk (plans) <input id="tripUrl" value="http://127.0.0.1:8000"></label>
+    <label>User ID <input id="userId" value="1"></label>
+  </div>
+</header>
+
+<main id="scroller">
+  <!-- ================= Vue Planifier (TripTalk AI) ================= -->
+  <div class="planner" id="planner" hidden>
+    <section class="welcome">
+      <div class="eyebrow">TripTalk AI × Batotabot</div>
+      <h2>Composez votre <span>voyage sur mesure</span></h2>
+      <p>Un itinéraire jour par jour, avec budget, conseils, version audio et PDF. Pour Bali, Yogyakarta et Malang, le plan s'appuie aussi sur les lieux préférés des voyageurs.</p>
+    </section>
+
+    <form class="plan-form" id="planForm">
+      <div class="field">
+        <label for="pDest">Destination</label>
+        <input type="text" id="pDest" placeholder="Ex. : Bali, Yogyakarta, Lisbonne…" required autocomplete="off">
+        <div class="quick-dest">
+          <button type="button">Bali</button><button type="button">Yogyakarta</button><button type="button">Malang</button><button type="button">Bali et Yogyakarta</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lab">Durée</span>
+        <div class="stepper">
+          <button type="button" id="dMinus" aria-label="Moins de jours">−</button>
+          <output id="pDays">5 jours</output>
+          <button type="button" id="dPlus" aria-label="Plus de jours">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lab">Budget</span>
+        <div class="pills" id="pBudget">
+          <button type="button" aria-pressed="false">Économique</button>
+          <button type="button" aria-pressed="true">Moyen</button>
+          <button type="button" aria-pressed="false">Confort</button>
+          <button type="button" aria-pressed="false">Luxe</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lab">Style de voyage</span>
+        <div class="pills" id="pStyle">
+          <button type="button" aria-pressed="true">Découverte</button>
+          <button type="button" aria-pressed="false">Romantique</button>
+          <button type="button" aria-pressed="false">Famille</button>
+          <button type="button" aria-pressed="false">Aventure</button>
+          <button type="button" aria-pressed="false">Culture</button>
+          <button type="button" aria-pressed="false">Détente</button>
+        </div>
+      </div>
+      <div class="field full">
+        <span class="lab">Voyage responsable</span>
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="pEcoAcc"> Hébergements éco-responsables</label>
+          <label class="toggle"><input type="checkbox" id="pEcoTr"> Transports doux</label>
+        </div>
+      </div>
+      <div class="field full">
+        <label for="pPrefs">Envies particulières</label>
+        <textarea id="pPrefs" placeholder="Ex. : couchers de soleil, cuisine locale, éviter la foule, voyage avec deux enfants…"></textarea>
+      </div>
+      <label class="enrich" id="enrichBox">
+        <span class="toggle" style="padding:0;border:none;background:none"><input type="checkbox" id="pEnrich" checked></span>
+        <span><b>Enrichir avec les avis des voyageurs</b> : le guide Batotabot sélectionne d'abord les lieux les plus appréciés pour votre profil (Bali, Yogyakarta, Malang).</span>
+      </label>
+      <div class="form-actions">
+        <button class="btn-primary" id="planBtn" type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-4.9 3.6L16.8 20 12 16.5 7.2 20l1.7-6.4L4 10l6.1-1.2z"/></svg>
+          Générer mon plan
+        </button>
+      </div>
+    </form>
+
+    <div id="planOut"></div>
+  </div>
+
+  <div class="chat" id="chat">
+    <section class="welcome" id="welcome">
+      <div class="eyebrow">Tourism Experience Analytics</div>
+      <h2>Selamat datang, <span>bienvenue</span> en Indonésie</h2>
+      <p>Où partir, quand, et avec qui ? Mes conseils s'appuient sur les notes, la popularité et la saisonnalité de 30 attractions à Bali, Yogyakarta et Malang.</p>
+
+      <div class="stats">
+        <div class="stat"><div class="v">52 930</div><div class="l">visites notées</div></div>
+        <div class="stat"><div class="v">30</div><div class="l">attractions</div></div>
+        <div class="stat"><div class="v">4,16</div><div class="l">note moyenne /5</div></div>
+        <div class="stat"><div class="v">79 %</div><div class="l">de voyageurs satisfaits</div></div>
+      </div>
+
+      <div class="destinations">
+        <button class="dest bali" data-q="Que me conseilles-tu de visiter à Bali d'après les données ?">
+          <svg class="art" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="215" cy="80" r="34" fill="#ffe2a8" opacity=".85"/>
+            <path d="M0 130 Q75 115 150 130 T300 125 V190 H0Z" fill="#fff" opacity=".18"/>
+            <path d="M0 150 Q75 138 150 152 T300 148 V190 H0Z" fill="#fff" opacity=".22"/>
+            <path d="M58 150 C60 110 66 80 78 58" stroke="#3b1d2a" stroke-width="4" fill="none" opacity=".55"/>
+            <path d="M78 58 q-28 -6 -42 10 M78 58 q-12 -24 -36 -22 M78 58 q22 -18 44 -8 M78 58 q30 2 40 22 M78 58 q4 -26 20 -34" stroke="#3b1d2a" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/>
+          </svg>
+          <span class="d-badge">85 % des visites</span>
+          <div><div class="d-name">Bali</div><div class="d-meta">45 170 visites · note 4,18/5</div></div>
+        </button>
+        <button class="dest yogya" data-q="Que me conseilles-tu de visiter à Yogyakarta d'après les données ?">
+          <svg class="art" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="70" cy="60" r="26" fill="#ffd9a0" opacity=".6"/>
+            <g fill="#3a1a10" opacity=".45">
+              <path d="M190 150 L200 120 L205 120 L208 100 L214 100 L218 70 L222 40 L226 70 L230 100 L236 100 L239 120 L244 120 L254 150Z"/>
+              <path d="M140 150 L147 128 L151 128 L154 112 L158 112 L162 90 L166 112 L170 112 L173 128 L177 128 L184 150Z"/>
+              <path d="M255 150 L260 134 L264 134 L267 120 L270 134 L274 134 L279 150Z"/>
+            </g>
+            <path d="M0 150 H300 V190 H0Z" fill="#2a120a" opacity=".3"/>
+          </svg>
+          <span class="d-badge">13 % des visites</span>
+          <div><div class="d-name">Yogyakarta</div><div class="d-meta">6 931 visites · note 4,00/5</div></div>
+        </button>
+        <button class="dest malang" data-q="Que me conseilles-tu de visiter à Malang d'après les données ?">
+          <svg class="art" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M140 40 q10 -14 24 -6 q14 -10 22 6" stroke="#fff" stroke-width="5" fill="none" opacity=".35" stroke-linecap="round"/>
+            <path d="M60 160 L150 55 L170 70 L185 60 L280 160Z" fill="#0f2f2c" opacity=".45"/>
+            <path d="M-20 170 L70 100 L150 170Z" fill="#0f2f2c" opacity=".3"/>
+            <path d="M138 70 L150 55 L170 70 L185 60 L196 72 L176 80 L160 74Z" fill="#fff" opacity=".35"/>
+          </svg>
+          <span class="d-badge">note la plus haute</span>
+          <div><div class="d-name">Malang</div><div class="d-meta">829 visites · note 4,37/5</div></div>
+        </button>
+      </div>
+
+      <div class="chips">
+        <button class="chip">En couple à Bali en septembre ?</button>
+        <button class="chip">Les attractions préférées des familles</button>
+        <button class="chip">Quel mois pour éviter la foule ?</button>
+        <button class="chip">Uluwatu ou Tanah Lot ?</button>
+        <button class="chip">Ce qu'aiment les Australiens</button>
+        <button class="chip">Best rated beaches in Bali?</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="composer-wrap">
+  <form class="composer" id="composer">
+    <textarea id="input" rows="1" placeholder="Posez votre question sur Bali, Yogyakarta ou Malang…" aria-label="Votre question"></textarea>
+    <button class="send" id="sendBtn" type="submit" aria-label="Envoyer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </form>
+  <p class="hint">Entrée pour envoyer · Maj + Entrée pour aller à la ligne</p>
+</div>
+
+<!-- Panneau statistiques -->
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Statistiques du dataset" aria-hidden="true">
+  <div class="drawer-head">
+    <div><h3>Statistiques</h3><p>33 530 voyageurs · 2013–2022</p></div>
+    <button class="close" id="closeDrawer" aria-label="Fermer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="satis">
+      <div><div class="v">79,2 %</div><div class="l">visites notées 4 ou 5</div></div>
+      <div class="meter" role="img" aria-label="79,2 % de visiteurs satisfaits"><div style="width:79.2%"></div></div>
+    </div>
+    <section>
+      <div class="d-title">Top attractions</div>
+      <div class="filters">
+        <div class="seg" id="cityFilter" role="group" aria-label="Ville">
+          <button aria-pressed="true" data-city="all">Toutes</button>
+          <button aria-pressed="false" data-city="Bali">Bali</button>
+          <button aria-pressed="false" data-city="Yogyakarta">Yogya</button>
+          <button aria-pressed="false" data-city="Malang">Malang</button>
+        </div>
+        <div class="seg" id="metricFilter" role="group" aria-label="Mesure">
+          <button aria-pressed="true" data-metric="visits">Visites</button>
+          <button aria-pressed="false" data-metric="rating">Note</button>
+        </div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <p class="chart-note" id="chartNote"></p>
+      <details class="table-view">
+        <summary>Voir le tableau</summary>
+        <table><thead><tr><th>Attraction</th><th>Ville</th><th class="n">Visites</th><th class="n">Note</th></tr></thead><tbody id="tableBody"></tbody></table>
+      </details>
+    </section>
+  </div>
+</aside>
+<div class="tooltip" id="tooltip" role="status"></div>
+
+<!-- Visionneuse photos -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse de photos">
+  <div class="lb-counter" id="lbCounter"></div>
+  <div class="lb-stage">
+    <img id="lbImg" alt="" referrerpolicy="no-referrer">
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+  <div class="lb-caption" id="lbCaption"></div>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  <div class="lb-thumbs" id="lbThumbs"></div>
+</div>
+
+<script>
+// Données réelles extraites de chroma_tourism (fiches attractions)
+const ATTRACTIONS = [["Sacred Monkey Forest Sanctuary","Bali","Nature & Wildlife Areas",13198,4.27],["Waterbom Bali","Bali","Water Parks",6429,4.65],["Tegalalang Rice Terrace","Bali","Points of Interest & Landmarks",5815,4.16],["Uluwatu Temple","Bali","Religious Sites",3359,4.22],["Tanah Lot Temple","Bali","Religious Sites",3352,4.19],["Sanur Beach","Bali","Beaches",3044,3.98],["Seminyak Beach","Bali","Beaches",2914,3.8],["Kuta Beach - Bali","Bali","Beaches",2765,3.42],["Merapi Volcano","Yogyakarta","Volcanos",2235,4.08],["Tegenungan Waterfall","Bali","Waterfalls",2190,3.9],["Nusa Dua Beach","Bali","Beaches",2104,4.28],["Malioboro Road","Yogyakarta","Flea & Street Markets",1324,3.87],["Ullen Sentalu Museum","Yogyakarta","History Museums",978,4.26],["Yogyakarta Palace","Yogyakarta","Historic Sites",798,3.54],["Bromo Tengger Semeru National Park","Malang","National Parks",381,4.61],["Ramayana Ballet at Prambanan","Yogyakarta","Ballets",377,4.18],["Sewu Temple","Yogyakarta","Ancient Ruins",377,4.12],["Water Castle (Tamansari)","Yogyakarta","Points of Interest & Landmarks",373,3.82],["Ratu Boko Temple","Yogyakarta","Ancient Ruins",204,3.94],["Jomblang Cave","Yogyakarta","Caverns & Caves",135,4.5],["Kalibiru National Park","Yogyakarta","National Parks",130,3.85],["Mount Semeru Volcano","Malang","Volcanos",83,4.7],["Malang City Square","Malang","Points of Interest & Landmarks",64,3.58],["Coban Rondo Waterfall","Malang","Waterfalls",55,3.96],["Goa Cina Beach","Malang","Beaches",54,4.09],["Sempu Island","Malang","Nature & Wildlife Areas",53,4.21],["Jodipan Colorful Village","Malang","Neighborhoods",44,4.32],["Balekambang Beach","Malang","Beaches",36,4.03],["Museum Malang Tempo Doeloe","Malang","Speciality Museums",31,4.03],["Khayangan Reflexology & Massage","Malang","Spas",28,4.57]]
+  .map(([name, city, type, visits, rating]) => ({ name, city, type, visits, rating }));
+
+const $ = (id) => document.getElementById(id);
+const fmtInt = (n) => n.toLocaleString("fr-FR");
+const fmtRate = (r) => r.toFixed(2).replace(".", ",");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ---------- Paramètres & état de l'API ----------
+const apiUrl = $("apiUrl"), userId = $("userId");
+apiUrl.value = localStorage.getItem("ta_api") || apiUrl.value;
+userId.value = localStorage.getItem("ta_user") || userId.value;
+apiUrl.onchange = () => { localStorage.setItem("ta_api", apiUrl.value.trim()); checkHealth(); };
+userId.onchange = () => localStorage.setItem("ta_user", userId.value.trim());
+$("settingsBtn").onclick = () => $("settings").classList.toggle("open");
+const base = () => apiUrl.value.trim().replace(/\/+$/, "");
+const tripUrl = $("tripUrl");
+tripUrl.value = localStorage.getItem("ta_trip") || tripUrl.value;
+tripUrl.onchange = () => { localStorage.setItem("ta_trip", tripUrl.value.trim()); checkHealth(); };
+const tripBase = () => tripUrl.value.trim().replace(/\/+$/, "");
+async function ping(url, dot) {
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw 0;
+    $(dot).className = "dot ok";
+  } catch { $(dot).className = "dot ko"; }
+}
+function checkHealth() {
+  ping(base() + "/health", "statusDot");
+  ping(tripBase() + "/", "statusDot2");
+}
+checkHealth(); setInterval(checkHealth, 15000);
+
+// ---------- Panneau statistiques ----------
+function openDrawer() { $("drawer").classList.add("open"); $("backdrop").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false"); }
+function closeDrawer() { $("drawer").classList.remove("open"); $("backdrop").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true"); hideTip(); }
+$("statsBtn").onclick = openDrawer;
+$("closeDrawer").onclick = closeDrawer;
+$("backdrop").onclick = closeDrawer;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+let state = { city: "all", metric: "visits" };
+const tooltip = $("tooltip");
+function renderChart() {
+  let rows = ATTRACTIONS.filter(a => state.city === "all" || a.city === state.city);
+  if (state.metric === "rating") rows = rows.filter(a => a.visits >= 50);
+  rows = rows.sort((a, b) => b[state.metric] - a[state.metric]).slice(0, 8);
+  const max = Math.max(...rows.map(r => r[state.metric]));
+  const min = state.metric === "rating" ? 3 : 0;
+  $("bars").innerHTML = rows.map((r, i) => {
+    const w = ((r[state.metric] - min) / (max - min)) * 100;
+    const val = state.metric === "visits" ? fmtInt(r.visits) : fmtRate(r.rating) + "/5";
+    return `<button class="bar-row" data-i="${i}" aria-label="${esc(r.name)}, ${val}. Demander au guide">
+      <div class="bar-head"><span class="name">${esc(r.name)}</span><span class="val">${val}</span></div>
+      <div class="track"><div class="fill" style="width:${Math.max(w, 1)}%"></div></div></button>`;
+  }).join("");
+  $("chartNote").textContent = state.metric === "visits"
+    ? "Nombre de visites notées. Cliquez sur une attraction pour interroger le guide."
+    : "Note moyenne (échelle à partir de 3/5), attractions avec au moins 50 avis.";
+  $("bars").querySelectorAll(".bar-row").forEach(el => {
+    const r = rows[+el.dataset.i];
+    el.addEventListener("mousemove", (e) => showTip(e, r));
+    el.addEventListener("mouseleave", hideTip);
+    el.addEventListener("click", () => { closeDrawer(); send(`Parle-moi de ${r.name} : notes, profil des visiteurs et meilleure période.`); });
+  });
+  $("tableBody").innerHTML = rows.map(r => `<tr><td>${esc(r.name)}</td><td>${r.city}</td><td class="n">${fmtInt(r.visits)}</td><td class="n">${fmtRate(r.rating)}</td></tr>`).join("");
+}
+function showTip(e, r) {
+  tooltip.innerHTML = `<b>${esc(r.name)}</b><br><span class="muted">${esc(r.city)} · ${esc(r.type)}</span><br>${fmtInt(r.visits)} visites · note ${fmtRate(r.rating)}/5`;
+  tooltip.style.left = Math.max(10, e.clientX - 280) + "px";  // à gauche du curseur (panneau à droite)
+  tooltip.style.top = (e.clientY + 14) + "px"; tooltip.style.opacity = 1;
+}
+function hideTip() { tooltip.style.opacity = 0; }
+function bindSeg(id, key) {
+  $(id).querySelectorAll("button").forEach(b => b.onclick = () => {
+    $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    state[key] = b.dataset[key]; renderChart();
+  });
+}
+bindSeg("cityFilter", "city"); bindSeg("metricFilter", "metric");
+renderChart();
+
+// ---------- Mise en forme des réponses ----------
+function highlight(html) {
+  return html.replace(/(\d+(?:[.,]\d+)?\s?\/\s?5|\d+(?:[.,]\d+)?\s?%|\b\d{1,3}(?:[\s  ]\d{3})+\b|\b\d{1,3}(?:,\d{3})+\b(?=\s(?:visits|visitors|reviews))|\b\d{3,}\b(?=\s(?:visites|visits|avis|reviews|visiteurs|visitors)))/g,
+    '<span class="num">$1</span>');
+}
+function formatAnswer(text) {
+  const lines = String(text).split(/\r?\n/);
+  let html = "", list = [], ordered = false;
+  const flush = () => {
+    if (!list.length) return;
+    const tag = ordered ? "ol" : "ul";
+    html += `<${tag} class="recos">` + list.map(l => {
+      const m = l.match(/^([^:]{2,70}?)\s*:\s+(.+)$/);   // « Lieu : description »
+      return m ? `<li><span class="place">${esc(m[1])}</span>${highlight(esc(m[2]))}</li>` : `<li>${highlight(esc(l))}</li>`;
+    }).join("") + `</${tag}>`;
+    list = [];
+  };
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) { flush(); continue; }
+    if (/^-{3,}$/.test(line)) { flush(); html += "<hr>"; continue; }
+    const ol = line.match(/^\d+[.)]\s+(.*)$/), ul = line.match(/^[-•–]\s+(.*)$/);
+    if (ol || ul) {
+      if (list.length && ordered !== !!ol) flush();
+      ordered = !!ol; list.push((ol || ul)[1]); continue;
+    }
+    flush();
+    const heading = line.length < 60 && !/[.!?…:;,»")]$/.test(line) && line.split(" ").length <= 8 && !/\d/.test(line);
+    html += heading ? `<h4>${esc(line)}</h4>` : `<p>${highlight(esc(line))}</p>`;
+  }
+  flush();
+  return html;
+}
+const TYPE_LABEL = { attraction: "Attraction", city: "Ville", attraction_type: "Catégorie", visit_mode: "Profil",
+  origin_country: "Pays", month: "Mois", seasonality: "Saison", insight: "Analyse", overview: "Vue d'ensemble" };
+
+// ---------- Chat ----------
+const chat = $("chat"), scroller = $("scroller"), input = $("input"), sendBtn = $("sendBtn");
+const scrollDown = () => requestAnimationFrame(() => scroller.scrollTop = scroller.scrollHeight);
+
+function addUser(text) {
+  $("welcome")?.remove();
+  const el = document.createElement("div");
+  el.className = "msg user";
+  el.innerHTML = `<div class="bubble-user" dir="auto">${esc(text)}</div>`;
+  chat.appendChild(el); scrollDown();
+}
+function addTyping() {
+  const el = document.createElement("div");
+  el.className = "msg bot";
+  el.innerHTML = `<div class="avatar">B</div><div class="bot-card"><div class="typing"><i></i><i></i><i></i>Le guide analyse les données…</div></div>`;
+  chat.appendChild(el); scrollDown();
+  return el;
+}
+function renderBot(el, data, ms) {
+  const card = el.querySelector(".bot-card");
+  if (data.error) { card.innerHTML = `<div class="error-card"><strong>Erreur :</strong> ${esc(data.error)}</div>`; return; }
+  let html = `<div class="bot-text" dir="auto">${formatAnswer(data.answer)}</div>`;
+  const seen = new Set();
+  const srcs = (data.sources || []).filter(s => s.title && !seen.has(s.title) && seen.add(s.title));
+  if (srcs.length) {
+    html += `<div class="sources"><span class="lbl">Sources</span>` + srcs.map(s =>
+      `<span class="src"><i>${esc(TYPE_LABEL[s.type] || s.type || "Doc")}</i>${esc(s.title)}</span>`).join("") + `</div>`;
+  }
+  html += `<div class="bot-footer">${data.audio_url ? `<audio controls preload="none" src="${esc(base() + data.audio_url)}"></audio>` : ""}<span class="timing">Réponse en ${(ms / 1000).toFixed(1)} s</span></div>`;
+  card.innerHTML = html;
+  // Galerie Unsplash en tête de la réponse
+  const photos = (data.image_details && data.image_details.length) ? data.image_details
+               : (data.images || []).map(u => ({ url: u, thumb: u }));
+  const gallery = buildGallery(photos);
+  if (gallery) card.prepend(gallery);
+}
+
+// =====================================================================
+// Galerie mosaïque + visionneuse (photos Unsplash avec crédit)
+// =====================================================================
+function credit(p) {
+  return p.author ? `Photo : <a href="${esc(p.author_url)}" target="_blank" rel="noopener">${esc(p.author)}</a> / <a href="${esc(p.photo_url || "https://unsplash.com/?utm_source=batotabot&utm_medium=referral")}" target="_blank" rel="noopener">Unsplash</a>` : "";
+}
+function buildGallery(photos) {
+  photos = (photos || []).slice(0, 4);
+  if (!photos.length) return null;
+  const g = document.createElement("div");
+  g.className = `gallery n${photos.length}`;
+  photos.forEach((p, i) => {
+    const t = document.createElement("div");
+    t.className = "tile"; t.tabIndex = 0; t.setAttribute("role", "button");
+    t.setAttribute("aria-label", `Agrandir la photo${p.place ? " de " + p.place : ""}`);
+    if (p.color) t.style.background = p.color;
+    t.innerHTML = `<img alt="${esc(p.alt || p.place || "Photo d'Indonésie")}" loading="lazy" referrerpolicy="no-referrer">
+      <div class="overlay">
+        ${p.place ? `<span class="place-tag">${esc(p.place)}</span>` : ""}
+        ${p.author ? `<span class="credit">${credit(p)}</span>` : ""}
+      </div>`;
+    const img = t.querySelector("img");
+    img.onload = () => t.classList.add("loaded");
+    img.onerror = () => { t.remove(); const n = g.querySelectorAll(".tile").length; n ? g.className = `gallery n${n}` : g.remove(); };
+    img.src = (i === 0 || photos.length < 3) ? p.url : (p.thumb || p.url);
+    t.addEventListener("click", (e) => { if (!e.target.closest("a")) openLightbox(photos, i); });
+    t.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(photos, i); } });
+    g.appendChild(t);
+  });
+  return g;
+}
+
+let lbList = [], lbIndex = 0;
+function openLightbox(list, i) {
+  lbList = list;
+  $("lbThumbs").innerHTML = list.map((p, k) =>
+    `<button data-k="${k}" aria-label="Photo ${k + 1}"><img src="${esc(p.thumb || p.url)}" alt="" referrerpolicy="no-referrer"></button>`).join("");
+  $("lbThumbs").querySelectorAll("button").forEach(b => b.onclick = () => showLb(+b.dataset.k));
+  $("lightbox").classList.add("open");
+  document.body.style.overflow = "hidden";
+  showLb(i);
+}
+function showLb(i) {
+  lbIndex = (i + lbList.length) % lbList.length;
+  const p = lbList[lbIndex], img = $("lbImg");
+  img.style.animation = "none"; img.offsetHeight; img.style.animation = "";
+  img.src = p.url; img.alt = p.alt || "";
+  $("lbCounter").textContent = `${lbIndex + 1} / ${lbList.length}`;
+  $("lbCaption").innerHTML = `${p.place ? `<strong>${esc(p.place)}</strong>` : ""}${p.alt ? `<span class="lb-alt">${esc(p.alt)}</span>` : ""}${p.author ? `<span class="lb-credit">${credit(p)}</span>` : ""}`;
+  $("lbThumbs").querySelectorAll("button").forEach((b, k) => b.classList.toggle("active", k === lbIndex));
+  $("lbPrev").style.display = $("lbNext").style.display = lbList.length > 1 ? "" : "none";
+}
+function closeLb() { $("lightbox").classList.remove("open"); document.body.style.overflow = ""; }
+$("lbPrev").onclick = () => showLb(lbIndex - 1);
+$("lbNext").onclick = () => showLb(lbIndex + 1);
+$("lbClose").onclick = closeLb;
+$("lightbox").addEventListener("click", (e) => { if (e.target.classList.contains("lb-stage") || e.target.id === "lightbox") closeLb(); });
+document.addEventListener("keydown", (e) => {
+  if (!$("lightbox").classList.contains("open")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") showLb(lbIndex - 1);
+  if (e.key === "ArrowRight") showLb(lbIndex + 1);
+});
+let touchX = null;
+$("lightbox").addEventListener("touchstart", e => touchX = e.touches[0].clientX, { passive: true });
+$("lightbox").addEventListener("touchend", e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 50) showLb(lbIndex + (dx < 0 ? 1 : -1));
+  touchX = null;
+});
+async function send(question) {
+  question = (question || "").trim();
+  if (!question || sendBtn.disabled) return;
+  addUser(question);
+  input.value = ""; autosize();
+  sendBtn.disabled = true;
+  const typing = addTyping();
+  const t0 = performance.now();
+  try {
+    const fd = new FormData();
+    fd.append("user_id", userId.value.trim() || "1");
+    fd.append("question", question);
+    const r = await fetch(base() + "/rag", { method: "POST", body: fd });
+    const data = await r.json().catch(() => ({ error: `Réponse invalide (HTTP ${r.status})` }));
+    if (!r.ok && !data.error) data.error = `HTTP ${r.status}`;
+    renderBot(typing, data, performance.now() - t0);
+  } catch {
+    renderBot(typing, { error: "Impossible de joindre l'API. Vérifiez que le serveur tourne sur " + base() }, 0);
+  } finally { sendBtn.disabled = false; input.focus(); scrollDown(); }
+}
+$("composer").onsubmit = (e) => { e.preventDefault(); send(input.value); };
+input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(input.value); } });
+function autosize() { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 160) + "px"; }
+input.addEventListener("input", autosize);
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => send(c.textContent));
+document.querySelectorAll(".dest").forEach(d => d.onclick = () => send(d.dataset.q));
+
+// =====================================================================
+// Onglets Guide / Planifier
+// =====================================================================
+function showView(view) {
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
+  $("planner").hidden = view !== "planner";
+  $("chat").hidden = view !== "guide";
+  document.querySelector(".composer-wrap").hidden = view !== "guide";
+  scroller.scrollTop = 0;
+  if (view === "planner" && !$("pDest").value) $("pDest").focus();
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showView(b.dataset.view));
+if (location.hash === "#plan") showView("planner");
+
+// =====================================================================
+// Planificateur — TripTalk AI (+ recommandations RAG de Batotabot)
+// =====================================================================
+const RAG_DEST = /bali|ubud|kuta|seminyak|uluwatu|yogya|jogja|malang|bromo|semeru|indon/i;
+let days = 5, plan = null, chatHistory = [];
+
+$("dMinus").onclick = () => { days = Math.max(1, days - 1); $("pDays").textContent = `${days} jour${days > 1 ? "s" : ""}`; };
+$("dPlus").onclick = () => { days = Math.min(14, days + 1); $("pDays").textContent = `${days} jours`; };
+document.querySelectorAll(".quick-dest button").forEach(b => b.onclick = () => { $("pDest").value = b.textContent; updateEnrich(); });
+function bindPills(id) {
+  $(id).querySelectorAll("button").forEach(b => b.onclick = () =>
+    $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)));
+}
+bindPills("pBudget"); bindPills("pStyle");
+const pillValue = (id) => $(id).querySelector('[aria-pressed="true"]').textContent;
+function updateEnrich() { $("enrichBox").style.opacity = RAG_DEST.test($("pDest").value) || !$("pDest").value ? 1 : .5; }
+$("pDest").addEventListener("input", updateEnrich);
+
+// Markdown léger -> HTML (échappé d'abord)
+function inlineMd(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*(?!\s)(.+?)\*/g, "$1<em>$2</em>");
+}
+function richText(lines) {
+  let html = "", list = [];
+  const flush = () => { if (list.length) { html += "<ul>" + list.map(l => `<li>${inlineMd(l)}</li>`).join("") + "</ul>"; list = []; } };
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) { flush(); continue; }
+    const b = line.match(/^(?:[-•*]|\d+[.)])\s+(.*)$/);
+    if (b) { list.push(b[1]); continue; }
+    flush();
+    const h = line.match(/^#{3,}\s*(.*)$/);
+    html += h ? `<h4>${inlineMd(h[1])}</h4>` : `<p>${inlineMd(line)}</p>`;
+  }
+  flush();
+  return html;
+}
+function parsePlan(text) {
+  const sections = []; let cur = { title: "", lines: [] };
+  for (const line of String(text).split(/\r?\n/)) {
+    const m = line.match(/^\s*#{1,2}\s+(.*)$/);
+    if (m) { if (cur.title || cur.lines.some(l => l.trim())) sections.push(cur); cur = { title: m[1].replace(/\*\*/g, "").trim(), lines: [] }; }
+    else cur.lines.push(line);
+  }
+  sections.push(cur);
+  return sections.filter(s => s.title || s.lines.some(l => l.trim()));
+}
+
+function setStep(i, cls) { const s = document.querySelectorAll("#planOut .step")[i]; if (s) s.className = "step " + cls; }
+
+$("planForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const dest = $("pDest").value.trim();
+  if (!dest) return $("pDest").focus();
+  const budget = pillValue("pBudget"), style = pillValue("pStyle");
+  const userPrefs = $("pPrefs").value.trim();
+  const useRag = $("pEnrich").checked && RAG_DEST.test(dest);
+
+  $("planBtn").disabled = true;
+  $("planOut").innerHTML = `<div class="progress">
+      <div class="step"><span class="ic"></span>Sélection des lieux préférés des voyageurs (Batotabot)</div>
+      <div class="step"><span class="ic"></span>Composition de votre itinéraire jour par jour</div>
+      <div class="step"><span class="ic"></span>Préparation du PDF et de la version audio</div></div>`;
+  $("planOut").scrollIntoView({ behavior: "smooth", block: "start" });
+
+  // 1) Recommandations RAG (Batotabot)
+  let ragText = "", ragPlaces = [];
+  if (useRag) {
+    setStep(0, "active");
+    try {
+      const fd = new FormData();
+      fd.append("user_id", userId.value.trim() || "1");
+      fd.append("question", `Je prépare un voyage ${style.toLowerCase()} de ${days} jours à ${dest}, budget ${budget.toLowerCase()}.${userPrefs ? " Mes envies : " + userPrefs + "." : ""} Quels lieux me recommandes-tu en priorité ?`);
+      const r = await fetch(base() + "/rag", { method: "POST", body: fd });
+      const d = await r.json();
+      if (d.answer) {
+        ragText = d.answer;
+        ragPlaces = [...d.answer.matchAll(/^\s*[-•]\s*([^:\n]{2,60}?)\s*:/gm)].map(m => m[1].trim());
+      }
+      setStep(0, "done");
+    } catch { setStep(0, "skip"); }
+  } else setStep(0, "skip");
+
+  // 2) Plan TripTalk
+  setStep(1, "active");
+  const eco = [$("pEcoAcc").checked && "privilégier des hébergements éco-responsables",
+               $("pEcoTr").checked && "privilégier les transports doux (marche, vélo, transports en commun)"].filter(Boolean);
+  let preferences = [userPrefs, eco.length ? "Voyage responsable : " + eco.join(" ; ") + "." : ""].filter(Boolean).join("\n");
+  if (ragText) preferences += `\nLieux les plus appréciés des voyageurs pour ce profil, à intégrer en priorité dans l'itinéraire :\n${ragText}`;
+
+  const payload = { user_id: userId.value.trim() || "1", destination: dest, days, budget, travel_type: style,
+                    eco_accommodation: $("pEcoAcc").checked, eco_transport: $("pEcoTr").checked, preferences };
+  try {
+    const t0 = performance.now();
+    const r = await fetch(tripBase() + "/generate-plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || `HTTP ${r.status}`);
+    setStep(1, "done"); setStep(2, "done");
+    plan = { ...payload, ...d, ragPlaces, ms: performance.now() - t0 };
+    chatHistory = [];
+    renderPlan();
+  } catch (err) {
+    $("planOut").innerHTML = `<div class="bot-card"><div class="error-card"><strong>Erreur :</strong> ${esc(err.message || "Impossible de joindre l'API TripTalk sur " + tripBase())}</div></div>`;
+  } finally { $("planBtn").disabled = false; }
+};
+
+function renderPlan() {
+  const secs = parsePlan(plan.plan_text);
+  let daysHtml = "", extrasHtml = "", introHtml = "";
+  secs.forEach((s, i) => {
+    const day = s.title.match(/^jour\s*(\d+)\s*[:–\-—]?\s*(.*)$/i);
+    const delay = `style="animation-delay:${Math.min(i * 70, 600)}ms"`;
+    if (day) {
+      daysHtml += `<article class="day" ${delay}><div class="num-badge">${day[1]}</div>
+        <div class="kicker">Jour ${day[1]}</div><h3>${inlineMd(day[2] || "")}</h3><div class="rich">${richText(s.lines)}</div></article>`;
+    } else if (!s.title) {
+      introHtml += `<div class="rich">${richText(s.lines)}</div>`;
+    } else {
+      const tips = /conseil|astuce|tip/i.test(s.title);
+      extrasHtml += `<section class="extra ${tips ? "tips" : ""}" ${delay}><h3>${inlineMd(s.title)}</h3><div class="rich">${richText(s.lines)}</div></section>`;
+    }
+  });
+  const file = (u) => tripBase() + "/" + String(u).replace(/^\/+/, "");
+  $("planOut").innerHTML = `
+    <section class="plan-hero">
+      <div class="eyebrow">Votre itinéraire</div>
+      <h2>${esc(plan.destination)}</h2>
+      <div class="badges">
+        <span>${plan.days} jour${plan.days > 1 ? "s" : ""}</span><span>Budget ${esc(plan.budget)}</span><span>${esc(plan.travel_type)}</span>
+        ${plan.eco_accommodation || plan.eco_transport ? "<span>Éco-responsable</span>" : ""}
+        ${plan.ragPlaces.length ? `<span>Inspiré des avis : ${esc(plan.ragPlaces.slice(0, 3).join(", "))}</span>` : ""}
+      </div>
+      <div class="plan-actions">
+        ${plan.pdf_url ? `<a class="btn-ghost" href="${esc(file(plan.pdf_url))}" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Télécharger le PDF</a>` : ""}
+        ${plan.audio_url ? `<audio controls preload="none" src="${esc(file(plan.audio_url))}"></audio>` : ""}
+        <button class="btn-ghost" id="newPlan" type="button">Nouveau plan</button>
+      </div>
+    </section>
+    ${introHtml ? `<div class="extra" style="border-top-color:var(--terracotta)">${introHtml}</div>` : ""}
+    <div class="timeline">${daysHtml || `<div class="extra"><div class="rich">${richText(plan.plan_text.split("\n"))}</div></div>`}</div>
+    ${extrasHtml ? `<div class="extra-grid">${extrasHtml}</div>` : ""}
+    <section class="companion">
+      <div class="companion-head">
+        <div class="avatar">B</div>
+        <div><h3>Votre compagnon de voyage</h3><p>Il connaît votre plan, l'heure qu'il est et, si vous le permettez, votre position.</p></div>
+        <label class="toggle"><input type="checkbox" id="useGeo"> Ma position</label>
+      </div>
+      <div class="c-msgs" id="cMsgs"></div>
+      <form class="c-form" id="cForm">
+        <input id="cInput" placeholder="Ex. : Il est 15h, où manger près de mon étape ?" autocomplete="off">
+        <button class="send" type="submit" aria-label="Envoyer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </section>`;
+  $("newPlan").onclick = () => { $("planOut").innerHTML = ""; scroller.scrollTo({ top: 0, behavior: "smooth" }); };
+  $("cForm").onsubmit = (e) => { e.preventDefault(); companionSend(); };
+  $("useGeo").onchange = (e) => { if (e.target.checked) getGeo(true); };
+  document.querySelector(".plan-hero").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+let geo = null;
+function getGeo(ask) {
+  return new Promise(res => {
+    if (!navigator.geolocation) return res(null);
+    navigator.geolocation.getCurrentPosition(p => { geo = { latitude: p.coords.latitude, longitude: p.coords.longitude }; res(geo); },
+      () => { if (ask) $("useGeo").checked = false; res(null); }, { timeout: 8000 });
+  });
+}
+function addCMsg(role, html) {
+  const el = document.createElement("div");
+  el.className = "c-msg " + role; el.innerHTML = html;
+  $("cMsgs").appendChild(el); $("cMsgs").scrollTop = $("cMsgs").scrollHeight;
+  return el;
+}
+async function companionSend() {
+  const q = $("cInput").value.trim();
+  if (!q || !plan) return;
+  $("cInput").value = "";
+  addCMsg("user", esc(q));
+  const pending = addCMsg("bot", `<span class="typing" style="padding:0"><i></i><i></i><i></i></span>`);
+  const now = new Date();
+  const body = { user_input: q, trip_context: plan.plan_text, history: chatHistory.slice(-10),
+                 local_time: now.toTimeString().slice(0, 5),
+                 ...($("useGeo").checked && geo ? geo : {}) };
+  try {
+    const r = await fetch(tripBase() + "/companion/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || `HTTP ${r.status}`);
+    pending.innerHTML = richText(d.reply.split("\n"));
+    chatHistory.push({ role: "user", content: q }, { role: "model", content: d.reply });
+  } catch (err) {
+    pending.innerHTML = `<span style="color:#a32">Erreur : ${esc(err.message)}</span>`;
+  }
+}
+
+input.focus();
+</script>
+</body>
+</html>

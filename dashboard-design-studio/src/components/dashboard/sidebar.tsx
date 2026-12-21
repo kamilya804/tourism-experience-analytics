@@ -42,13 +42,15 @@ export type NavRoute =
   | "/calendrier"
   | "/compte"
   | "/parametres"
-  | "/aide";
+  | "/aide"
+  | "/planifier";
 
 type NavEntry = { label: string; icon: LucideIcon; to: NavRoute; hint: string; keywords: string };
 
 const mainNav: NavEntry[] = [
   { label: "Tableau de bord", icon: LayoutGrid, to: "/", hint: "Accueil", keywords: "accueil bali explorer" },
   { label: "Guide Indonésie", icon: Compass, to: "/guide", hint: "IA", keywords: "chatbot question voyage plan" },
+  { label: "Planifier un voyage", icon: Sparkles, to: "/planifier", hint: "Modèle", keywords: "itinéraire recommandation risque déception mois style" },
   { label: "Visiteurs", icon: Users, to: "/visiteurs", hint: "Profils", keywords: "profils pays continents" },
   { label: "Attractions", icon: MapPin, to: "/attractions", hint: "Lieux", keywords: "lieux notes types villes" },
   { label: "Carte des pays", icon: Globe2, to: "/carte", hint: "Carte", keywords: "monde satisfaction pays" },
@@ -66,7 +68,6 @@ const secondaryNav: NavEntry[] = [
 /** Toutes les pages, pour la recherche globale. */
 export const allPages = [
   ...mainNav,
-  { label: "Planifier un voyage", icon: Sparkles, to: "/guide" as const, hint: "IA", keywords: "itinéraire plan jour" },
   ...secondaryNav,
 ];
 

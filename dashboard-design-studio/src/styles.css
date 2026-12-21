@@ -175,3 +175,57 @@
     font-family: var(--font-sans);
   }
 }
+
+/*
+ * Thème « Guide Indonésie » : reprend la palette de la page du chatbot
+ * (public/batotabot/index.html) pour la page /planifier. Les jetons shadcn sont
+ * redéfinis dans ce bloc, donc Panel, boutons et textes suivent sans classe en plus.
+ */
+.guide-theme {
+  --g-sand: #f7f1e8;
+  --g-card: #fffdf9;
+  --g-ink: #2b2420;
+  --g-muted: #7a6d62;
+  --g-line: #e6dccd;
+  --g-terracotta: #c2562e;
+  --g-terracotta-dark: #9e4322;
+  --g-lagoon: #00897b;
+  --g-saffron: #e0a63a;
+  --g-gold-tint: #fbefd5;
+  --background: var(--g-sand);
+  --surface: #efe5d6;
+  --foreground: var(--g-ink);
+  --card: var(--g-card);
+  --card-foreground: var(--g-ink);
+  --primary: var(--g-terracotta);
+  --primary-foreground: #fff;
+  --muted-foreground: var(--g-muted);
+  --accent: var(--g-gold-tint);
+  --accent-foreground: var(--g-ink);
+  --border: var(--g-line);
+  --input: var(--g-line);
+  --ring: var(--g-terracotta);
+  color: var(--g-ink);
+  background-color: var(--g-sand);
+  background-image:
+    radial-gradient(ellipse 9px 14px at 50% 0, rgba(194, 86, 46, 0.07) 98%, transparent 100%),
+    radial-gradient(ellipse 9px 14px at 50% 100%, rgba(194, 86, 46, 0.07) 98%, transparent 100%),
+    radial-gradient(ellipse 14px 9px at 0 50%, rgba(0, 137, 123, 0.06) 98%, transparent 100%),
+    radial-gradient(ellipse 14px 9px at 100% 50%, rgba(0, 137, 123, 0.06) 98%, transparent 100%),
+    radial-gradient(circle at 50% 50%, rgba(224, 166, 58, 0.12) 2px, transparent 2.5px);
+  background-size: 44px 44px;
+}
+.guide-theme section.rounded-md {
+  border-radius: 18px;
+  box-shadow: 0 10px 30px -12px rgba(60, 40, 20, 0.25);
+}
+.guide-serif {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+.guide-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--g-lagoon);
+}

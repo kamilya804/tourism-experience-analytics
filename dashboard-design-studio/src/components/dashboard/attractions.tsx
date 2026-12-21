@@ -34,7 +34,7 @@ const translations: Record<string, string> = {
   "Couples": "Couples", "Couple": "Couple", "Family": "Famille", "Friends": "Amis", "Business": "Affaires", "Solo": "Solo",
   "Beaches": "Plages", "Beach": "Plage", "Parks": "Parcs", "Nature & Wildlife Areas": "Nature et faune", "Waterfalls": "Cascades", "Volcanoes": "Volcans", "Mountains": "Montagnes", "Religious Sites": "Sites religieux", "Historic Sites": "Sites historiques", "Specialty Museums": "Musées spécialisés", "Museums": "Musées", "Water Parks": "Parcs aquatiques", "Theme Parks": "Parcs à thème", "Amusement & Theme Parks": "Parcs de loisirs", "Zoos": "Zoos", "Shopping Malls": "Centres commerciaux", "Architectural Buildings": "Architecture", "Sacred & Religious Sites": "Sites sacrés et religieux", "Points of Interest & Landmarks": "Sites remarquables", "Ancient Ruins": "Ruines anciennes", "Gardens": "Jardins", "National Parks": "Parcs nationaux", "Bodies of Water": "Plans d'eau", "Islands": "Îles", "Caverns & Caves": "Grottes", "Scenic Walking Areas": "Promenades panoramiques", "Art Museums": "Musées d'art", "Monuments & Statues": "Monuments et statues", "Observation Decks & Towers": "Points d'observation", "Other": "Autres"
 };
-const tr = (value: string) => translations[value] ?? value;
+export const tr = (value: string) => translations[value] ?? value;
 const scoreColor = (score: number) =>
   score >= 75 ? "#16a34a" :
   score >= 50 ? "#f59e0b" :

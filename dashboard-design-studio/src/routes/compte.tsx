@@ -54,7 +54,7 @@ function Compte() {
               <Link to="/parametres" className="inline-flex items-center gap-1.5 rounded-md border bg-card px-3 py-1.5 text-sm hover:bg-accent">
                 <Settings className="size-4" /> Modifier le profil
               </Link>
-              <Link to="/guide" search={{ onglet: "plan" }} className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+              <Link to="/planifier" className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
                 <Compass className="size-4" /> Planifier un voyage
               </Link>
             </div>
