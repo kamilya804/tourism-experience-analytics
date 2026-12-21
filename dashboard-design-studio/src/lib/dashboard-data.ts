@@ -84,6 +84,8 @@ export type Dashboard = {
 export const currentUser = {
   name: "Rayan Benali",
   role: "Visiteur",
+  // Identifiant du visiteur dans MongoDB (users / visits) : utilisé par Compte, Messagerie et les événements.
+  visitorId: 63656,
   initials: "RB",
   avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=160&fit=crop&crop=faces",
 };

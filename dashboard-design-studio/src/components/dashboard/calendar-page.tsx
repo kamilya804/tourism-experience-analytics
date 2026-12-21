@@ -40,7 +40,8 @@ import {
   type CalendarEvent,
   type Note,
 } from "@/lib/calendar.functions";
-import { modeLabels, parseDay, visitModes, type VisitMode } from "@/lib/dashboard-data";
+import { readAuthor as loadAuthor } from "@/lib/preferences";
+import { currentUser, modeLabels, parseDay, visitModes, type VisitMode } from "@/lib/dashboard-data";
 import { createEvent } from "@/lib/tourism.functions";
 import { cn } from "@/lib/utils";
 
@@ -860,7 +861,7 @@ function EventDialog({
             {!event && (
               <label className="grid gap-1">
                 Organisateur (ID visiteur)
-                <input name="organizerId" required inputMode="numeric" pattern="\d+" className={fieldClass} />
+                <input name="organizerId" required inputMode="numeric" pattern="\d+" defaultValue={currentUser.visitorId} className={fieldClass} />
               </label>
             )}
           </div>
@@ -917,7 +918,7 @@ function NoteDialog({
       eventId: String(f.get("eventId") || "") || null,
       done: f.get("done") === "on",
     };
-    void run(() => (note ? updateNote({ data: { id: note.id, ...fields } }) : createNote({ data: fields })));
+    void run(() => (note ? updateNote({ data: { id: note.id, ...fields } }) : createNote({ data: { ...fields, author: loadAuthor() } })));
   }
 
   function onDelete() {

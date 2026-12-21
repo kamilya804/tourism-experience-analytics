@@ -152,6 +152,7 @@ const noteFields = z.object({
     .default(null),
   eventId: z.string().nullable().default(null),
   done: z.boolean().default(false),
+  author: z.string().trim().min(1).max(40).optional(),
 });
 
 async function eventTitle(eventId: string | null): Promise<string | null> {
@@ -167,7 +168,7 @@ export const createNote = createServerFn({ method: "POST" })
     const { insertedId } = await (await db()).collection("notes").insertOne({
       title: data.title,
       text: data.text,
-      author: currentUser.name,
+      author: data.author ?? currentUser.name,
       date: data.date,
       event_id: data.eventId,
       event_title: await eventTitle(data.eventId),

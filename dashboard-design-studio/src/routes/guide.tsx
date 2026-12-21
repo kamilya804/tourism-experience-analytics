@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SidebarContent } from "@/components/dashboard/sidebar";
+import { AppShell } from "@/components/dashboard/app-shell";
 import { cn } from "@/lib/utils";
 
 // Interface du chatbot Batotabot Indonésie (guide RAG + planificateur TripTalk).
@@ -33,10 +33,7 @@ function Guide() {
   const src = tab === "plan" ? `${GUIDE_PAGE}#plan` : GUIDE_PAGE;
 
   return (
-    <div className="flex h-screen bg-background">
-      <aside className="sticky top-0 hidden h-screen w-56 shrink-0 overflow-y-auto border-r bg-card lg:block">
-        <SidebarContent />
-      </aside>
+    <AppShell fullHeight>
       <main className="flex min-w-0 flex-1 flex-col gap-3 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -76,6 +73,6 @@ function Guide() {
           className="min-h-0 w-full flex-1 rounded-md border bg-card shadow-card"
         />
       </main>
-    </div>
+    </AppShell>
   );
 }

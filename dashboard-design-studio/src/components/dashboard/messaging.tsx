@@ -1,5 +1,6 @@
 // "Messagerie" page: folders and labels | conversation list | thread | visitor profile.
 // Data and writes go through @/lib/messaging.functions; this file only lays things out.
+import { openGlobalSearch } from "@/lib/preferences";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import {
   Inbox as InboxIcon,
@@ -88,7 +89,7 @@ function NewConversation({ onStart }: { onStart: (id: number) => void }) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button type="button" aria-label="Nouvelle conversation" className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
+        <button type="button" onClick={openGlobalSearch} title="Tapez le numéro d'un visiteur pour lui écrire" aria-label="Nouvelle conversation" className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
           <Plus className="size-4" />
         </button>
       </PopoverTrigger>
@@ -472,7 +473,7 @@ export function MessagingPage({ inbox, thread, folder, label, actions }: { inbox
     label ? c.label === label : folder === "unread" ? c.unread > 0 || c.id === thread?.id : folder === "starred" ? c.starred : true,
   );
   return (
-    <div className="grid h-screen min-w-0 flex-1 grid-cols-[13rem_18rem_minmax(0,1fr)] xl:grid-cols-[13rem_19rem_minmax(0,1fr)_17rem]">
+    <div className="grid h-full min-h-0 min-w-0 flex-1 grid-cols-[13rem_18rem_minmax(0,1fr)] xl:grid-cols-[13rem_19rem_minmax(0,1fr)_17rem]">
       <Folders inbox={inbox} folder={folder} label={label} actions={actions} />
       <ConversationList items={items} activeId={thread?.id} now={inbox.now} actions={actions} />
       {thread ? (

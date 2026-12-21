@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { usePreferences } from "@/lib/preferences";
 import { Link } from "@tanstack/react-router";
 import { format, parseISO } from "date-fns";
 import { fr } from "date-fns/locale";
@@ -50,12 +51,13 @@ export function BaliHero({ visits, rating }: { visits: number; rating: number })
   );
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+  const { autoplayHero } = usePreferences();
 
   useEffect(() => {
-    if (paused || slides.length < 2) return;
+    if (!autoplayHero || paused || slides.length < 2) return;
     const t = setInterval(() => setI((v) => (v + 1) % slides.length), 6000);
     return () => clearInterval(t);
-  }, [paused, slides.length]);
+  }, [autoplayHero, paused, slides.length]);
 
   if (!slides.length) return null;
   const slide = slides[i]!;
@@ -195,9 +197,10 @@ function PlaceCard({ attraction }: { attraction: Attraction }) {
   const photo = photoFor(attraction.name);
   return (
     <Link
-      to="/guide"
+      to="/attractions"
+      search={{ city: attraction.city }}
       className="group relative block h-36 overflow-hidden rounded-md bg-muted shadow-card"
-      title={`Demander au guide : ${attraction.name}`}
+      title={`Voir les attractions de ${attraction.city}`}
     >
       {photo && (
         <img
@@ -235,7 +238,10 @@ export function TripExplorer({
   today: string;
   onSelectDay?: (day: string) => void;
 }) {
+  const { destination } = usePreferences();
   const [city, setCity] = useState<City>("Toutes");
+  // Destination préférée (Paramètres) : filtre par défaut, appliqué une fois côté navigateur.
+  useEffect(() => setCity(destination as City), [destination]);
   const inCity = (c: string) => city === "Toutes" || c === city;
 
   const upcoming = useMemo(

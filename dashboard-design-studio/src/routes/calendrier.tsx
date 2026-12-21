@@ -1,6 +1,6 @@
 import { createFileRoute, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { CalendarPage } from "@/components/dashboard/calendar-page";
-import { SidebarContent } from "@/components/dashboard/sidebar";
+import { AppShell } from "@/components/dashboard/app-shell";
 import { getCalendar } from "@/lib/calendar.functions";
 
 export const Route = createFileRoute("/calendrier")({
@@ -43,13 +43,10 @@ function CalendarError({ error, reset }: ErrorComponentProps) {
 function Calendrier() {
   const data = Route.useLoaderData();
   return (
-    <div className="flex min-h-screen bg-background">
-      <aside className="sticky top-0 hidden h-screen w-56 shrink-0 overflow-y-auto border-r bg-card lg:block">
-        <SidebarContent />
-      </aside>
+    <AppShell>
       <main className="min-w-0 flex-1 p-4">
         <CalendarPage data={data} />
       </main>
-    </div>
+    </AppShell>
   );
 }

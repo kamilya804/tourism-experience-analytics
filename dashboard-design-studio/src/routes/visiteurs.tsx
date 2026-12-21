@@ -1,6 +1,6 @@
 
 import { createFileRoute } from "@tanstack/react-router";
-import { SidebarContent } from "@/components/dashboard/sidebar";
+import { AppShell } from "@/components/dashboard/app-shell";
 import {
   VisitorsPage,
   type VisitorFilters,
@@ -46,10 +46,7 @@ function Visiteurs() {
   const navigate = Route.useNavigate();
 
   return (
-    <div className="flex min-h-screen bg-[#eef1f5]">
-      <aside className="sticky top-0 hidden h-screen w-56 shrink-0 overflow-y-auto border-r bg-card lg:block">
-        <SidebarContent />
-      </aside>
+    <AppShell className="bg-[#eef1f5]">
 
       <main className="min-w-0 flex-1 p-4">
         <VisitorsPage
@@ -63,6 +60,6 @@ function Visiteurs() {
           }
         />
       </main>
-    </div>
+    </AppShell>
   );
 }

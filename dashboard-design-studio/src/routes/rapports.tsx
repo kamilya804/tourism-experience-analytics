@@ -1,6 +1,6 @@
 import { createFileRoute, useRouterState } from "@tanstack/react-router";
 import { ReportPage, type ReportActions } from "@/components/dashboard/report";
-import { SidebarContent } from "@/components/dashboard/sidebar";
+import { AppShell } from "@/components/dashboard/app-shell";
 import { getReport } from "@/lib/report.functions";
 import { filterKeys, filtersOf, measureOf, parseSearch, withParam } from "@/lib/report-model";
 
@@ -40,13 +40,10 @@ function Rapports() {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#eef1f5]">
-      <aside className="sticky top-0 hidden h-screen w-56 shrink-0 overflow-y-auto border-r bg-card lg:block">
-        <SidebarContent />
-      </aside>
+    <AppShell className="bg-[#eef1f5]">
       <main className="min-w-0 flex-1 p-4">
         <ReportPage report={report} m={measureOf(search.m)} actions={actions} pending={pending} />
       </main>
-    </div>
+    </AppShell>
   );
 }

@@ -36,6 +36,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
+  currentUser,
   modeLabels,
   monthsShort,
   parseDay,
@@ -47,6 +48,7 @@ import {
 } from "@/lib/dashboard-data";
 import { photoFor } from "@/lib/place-photos";
 import { createNote } from "@/lib/calendar.functions";
+import { usePreferences } from "@/lib/preferences";
 import { createEvent } from "@/lib/tourism.functions";
 import { cn } from "@/lib/utils";
 
@@ -154,7 +156,7 @@ function NewEventDialog({
             </label>
             <label className="grid gap-1">
               Organisateur (ID visiteur)
-              <input name="organizerId" required inputMode="numeric" pattern="\d+" className={fieldClass} />
+              <input name="organizerId" required inputMode="numeric" pattern="\d+" defaultValue={currentUser.visitorId} className={fieldClass} />
             </label>
           </div>
           {error && <p className="text-destructive">{error}</p>}
@@ -199,6 +201,7 @@ export function RightPanel({ data, focusDay }: { data: Dashboard; focusDay?: { d
   const [programmeOpen, setProgrammeOpen] = useState(true);
   const [note, setNote] = useState("");
   const [noteState, setNoteState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const prefs = usePreferences();
 
   useEffect(() => {
     if (!focusDay) return;
@@ -236,7 +239,7 @@ export function RightPanel({ data, focusDay }: { data: Dashboard; focusDay?: { d
     if (!text) return;
     setNoteState("saving");
     try {
-      await createNote({ data: { title: text.slice(0, 120), text, date: dayKey(selected), eventId: null, done: false } });
+      await createNote({ data: { title: text.slice(0, 120), text, date: dayKey(selected), eventId: null, done: false, author: prefs.displayName } });
       setNote("");
       setNoteState("saved");
       void router.invalidate();
@@ -430,8 +433,8 @@ export function RightPanel({ data, focusDay }: { data: Dashboard; focusDay?: { d
         )}
       </section>
 
-      {/* Derniers avis, en bulles */}
-      <Section title={`Derniers avis (${Math.min(3, data.latestVisits.length)})`}>
+      {/* Derniers avis, en bulles (masqués en mode « agenda compact ») */}
+      {!prefs.compactAgenda && <Section title={`Derniers avis (${Math.min(3, data.latestVisits.length)})`}>
         <ul className="grid grid-cols-1 gap-3">
           {data.latestVisits.slice(0, 3).map((v, i) => (
             <li key={v.id} className="flex min-w-0 items-start gap-2.5">
@@ -494,7 +497,12 @@ export function RightPanel({ data, focusDay }: { data: Dashboard; focusDay?: { d
                   : "Entrée pour enregistrer · Maj + Entrée pour aller à la ligne"}
           </p>
         </form>
-      </Section>
+      </Section>}
+      {prefs.compactAgenda && (
+        <p className="border-t px-5 py-3 text-[11px] text-muted-foreground">
+          Agenda compact activé. <Link to="/parametres" className="text-primary hover:underline">Modifier</Link>
+        </p>
+      )}
 
       <NewEventDialog open={dialogOpen} onOpenChange={setDialogOpen} date={selected} attractions={data.attractions} />
     </aside>

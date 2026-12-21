@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CountryMap, type MapActions } from "@/components/dashboard/country-map";
-import { SidebarContent } from "@/components/dashboard/sidebar";
+import { AppShell } from "@/components/dashboard/app-shell";
 import { getMapData } from "@/lib/map.functions";
 import type { Scale } from "@/lib/map-model";
 
@@ -47,11 +47,8 @@ function Carte() {
     setMode: (mode) => go({ mode }),
   };
   return (
-    <div className="flex min-h-screen bg-background">
-      <aside className="sticky top-0 hidden h-screen w-56 shrink-0 overflow-y-auto border-r bg-card 2xl:block">
-        <SidebarContent />
-      </aside>
+    <AppShell wide fullHeight>
       <CountryMap data={data} scale={search.scale ?? "relative"} actions={actions} />
-    </div>
+    </AppShell>
   );
 }

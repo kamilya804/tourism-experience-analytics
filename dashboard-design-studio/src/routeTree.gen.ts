@@ -10,17 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AideRouteImport } from './routes/aide'
 import { Route as AttractionsRouteImport } from './routes/attractions'
 import { Route as CalendrierRouteImport } from './routes/calendrier'
 import { Route as CarteRouteImport } from './routes/carte'
+import { Route as CompteRouteImport } from './routes/compte'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as MessagerieRouteImport } from './routes/messagerie'
+import { Route as ParametresRouteImport } from './routes/parametres'
 import { Route as RapportsRouteImport } from './routes/rapports'
 import { Route as VisiteursRouteImport } from './routes/visiteurs'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AideRoute = AideRouteImport.update({
+  id: '/aide',
+  path: '/aide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AttractionsRoute = AttractionsRouteImport.update({
@@ -38,6 +46,11 @@ const CarteRoute = CarteRouteImport.update({
   path: '/carte',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompteRoute = CompteRouteImport.update({
+  id: '/compte',
+  path: '/compte',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuideRoute = GuideRouteImport.update({
   id: '/guide',
   path: '/guide',
@@ -46,6 +59,11 @@ const GuideRoute = GuideRouteImport.update({
 const MessagerieRoute = MessagerieRouteImport.update({
   id: '/messagerie',
   path: '/messagerie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParametresRoute = ParametresRouteImport.update({
+  id: '/parametres',
+  path: '/parametres',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RapportsRoute = RapportsRouteImport.update({
@@ -61,32 +79,41 @@ const VisiteursRoute = VisiteursRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aide': typeof AideRoute
   '/attractions': typeof AttractionsRoute
   '/calendrier': typeof CalendrierRoute
   '/carte': typeof CarteRoute
+  '/compte': typeof CompteRoute
   '/guide': typeof GuideRoute
   '/messagerie': typeof MessagerieRoute
+  '/parametres': typeof ParametresRoute
   '/rapports': typeof RapportsRoute
   '/visiteurs': typeof VisiteursRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aide': typeof AideRoute
   '/attractions': typeof AttractionsRoute
   '/calendrier': typeof CalendrierRoute
   '/carte': typeof CarteRoute
+  '/compte': typeof CompteRoute
   '/guide': typeof GuideRoute
   '/messagerie': typeof MessagerieRoute
+  '/parametres': typeof ParametresRoute
   '/rapports': typeof RapportsRoute
   '/visiteurs': typeof VisiteursRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aide': typeof AideRoute
   '/attractions': typeof AttractionsRoute
   '/calendrier': typeof CalendrierRoute
   '/carte': typeof CarteRoute
+  '/compte': typeof CompteRoute
   '/guide': typeof GuideRoute
   '/messagerie': typeof MessagerieRoute
+  '/parametres': typeof ParametresRoute
   '/rapports': typeof RapportsRoute
   '/visiteurs': typeof VisiteursRoute
 }
@@ -94,42 +121,54 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/aide'
     | '/attractions'
     | '/calendrier'
     | '/carte'
+    | '/compte'
     | '/guide'
     | '/messagerie'
+    | '/parametres'
     | '/rapports'
     | '/visiteurs'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/aide'
     | '/attractions'
     | '/calendrier'
     | '/carte'
+    | '/compte'
     | '/guide'
     | '/messagerie'
+    | '/parametres'
     | '/rapports'
     | '/visiteurs'
   id:
     | '__root__'
     | '/'
+    | '/aide'
     | '/attractions'
     | '/calendrier'
     | '/carte'
+    | '/compte'
     | '/guide'
     | '/messagerie'
+    | '/parametres'
     | '/rapports'
     | '/visiteurs'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AideRoute: typeof AideRoute
   AttractionsRoute: typeof AttractionsRoute
   CalendrierRoute: typeof CalendrierRoute
   CarteRoute: typeof CarteRoute
+  CompteRoute: typeof CompteRoute
   GuideRoute: typeof GuideRoute
   MessagerieRoute: typeof MessagerieRoute
+  ParametresRoute: typeof ParametresRoute
   RapportsRoute: typeof RapportsRoute
   VisiteursRoute: typeof VisiteursRoute
 }
@@ -141,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aide': {
+      id: '/aide'
+      path: '/aide'
+      fullPath: '/aide'
+      preLoaderRoute: typeof AideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/attractions': {
@@ -164,6 +210,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CarteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compte': {
+      id: '/compte'
+      path: '/compte'
+      fullPath: '/compte'
+      preLoaderRoute: typeof CompteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guide': {
       id: '/guide'
       path: '/guide'
@@ -176,6 +229,13 @@ declare module '@tanstack/react-router' {
       path: '/messagerie'
       fullPath: '/messagerie'
       preLoaderRoute: typeof MessagerieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parametres': {
+      id: '/parametres'
+      path: '/parametres'
+      fullPath: '/parametres'
+      preLoaderRoute: typeof ParametresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rapports': {
@@ -197,11 +257,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AideRoute: AideRoute,
   AttractionsRoute: AttractionsRoute,
   CalendrierRoute: CalendrierRoute,
   CarteRoute: CarteRoute,
+  CompteRoute: CompteRoute,
   GuideRoute: GuideRoute,
   MessagerieRoute: MessagerieRoute,
+  ParametresRoute: ParametresRoute,
   RapportsRoute: RapportsRoute,
   VisiteursRoute: VisiteursRoute,
 }

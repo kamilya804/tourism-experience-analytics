@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ExternalLink, Info, Loader2, MapPin, MoreHorizontal, Search, X } from "lucide-react";
 import type * as Leaflet from "leaflet";
+import { Link } from "@tanstack/react-router";
 import "leaflet/dist/leaflet.css";
 import { fmt, fmtRating, modeLabels, visitModes } from "@/lib/dashboard-data";
 import { locateCity, searchPlaces, topCities, type CityStat, type PlaceHit } from "@/lib/map.functions";
@@ -170,7 +171,7 @@ export function CountryMap({ data, scale, actions }: { data: MapData; scale: Sca
   const select = "h-9 rounded-md border bg-card px-2 text-xs text-foreground";
 
   return (
-    <div className="grid h-screen min-w-0 flex-1 grid-cols-[minmax(0,1fr)_20rem]">
+    <div className="grid h-full min-h-0 min-w-0 flex-1 grid-cols-[minmax(0,1fr)_20rem]">
       <div className="relative min-h-0">
         <div ref={el} className="absolute inset-0 z-0 bg-[#aad3df]" role="region" aria-label="Carte des pays des visiteurs" />
         {!L && <p className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">Chargement de la carte…</p>}
@@ -250,6 +251,24 @@ export function CountryMap({ data, scale, actions }: { data: MapData; scale: Sca
                         ))}
                       </ul>
                     )}
+                  </div>
+                )}
+
+                {selected?.kind === "country" && st && (
+                  <div className="mt-3 grid grid-cols-2 gap-2 text-[12px]">
+                    <Link
+                      to="/visiteurs"
+                      search={{ country: selected.name }}
+                      className="rounded-md border border-primary bg-card px-2 py-1.5 text-center font-medium text-primary hover:bg-primary-soft"
+                    >
+                      Voir ses visiteurs
+                    </Link>
+                    <Link
+                      to="/rapports"
+                      className="rounded-md border bg-card px-2 py-1.5 text-center text-foreground hover:bg-accent"
+                    >
+                      Rapports
+                    </Link>
                   </div>
                 )}
 

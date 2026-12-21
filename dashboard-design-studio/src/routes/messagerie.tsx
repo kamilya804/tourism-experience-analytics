@@ -1,10 +1,11 @@
+import { currentUser } from "@/lib/dashboard-data";
 import { useEffect } from "react";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { MessagingPage, type MessagingActions } from "@/components/dashboard/messaging";
-import { SidebarContent } from "@/components/dashboard/sidebar";
+import { AppShell } from "@/components/dashboard/app-shell";
 import { getInbox, labels, openThread, sendDirect, updateConversation, type Folder, type Label, type Thread } from "@/lib/messaging.functions";
 
-const DEFAULT_ME = 63656;
+const DEFAULT_ME = currentUser.visitorId;
 const POLL_MS = 5000;
 
 type Search = { me?: number; c?: string; with?: number; f?: Folder; l?: Label };
@@ -99,10 +100,7 @@ function Messagerie() {
   };
 
   return (
-    <div className="flex min-h-screen bg-background">
-      <aside className="sticky top-0 hidden h-screen w-56 shrink-0 overflow-y-auto border-r bg-card 2xl:block">
-        <SidebarContent />
-      </aside>
+    <AppShell wide fullHeight>
       <div className="relative flex min-w-0 flex-1">
         {error && (
           <p role="alert" className="absolute left-1/2 top-3 z-10 -translate-x-1/2 rounded-md bg-destructive px-4 py-2 text-xs text-destructive-foreground shadow">
@@ -111,6 +109,6 @@ function Messagerie() {
         )}
         <MessagingPage inbox={inbox} thread={thread} folder={search.f ?? "inbox"} label={search.l} actions={actions} />
       </div>
-    </div>
+    </AppShell>
   );
 }

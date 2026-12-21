@@ -4,7 +4,7 @@ import { MessageSquareText } from "lucide-react";
 import { BaliHero, TripExplorer } from "@/components/dashboard/explore";
 import { DashboardHeader } from "@/components/dashboard/header";
 import { RightPanel } from "@/components/dashboard/right-panel";
-import { SidebarContent } from "@/components/dashboard/sidebar";
+import { AppShell } from "@/components/dashboard/app-shell";
 import { getDashboard } from "@/lib/tourism.functions";
 
 const description =
@@ -70,10 +70,7 @@ function Index() {
     document.getElementById("agenda")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   return (
-    <div className="flex min-h-screen bg-background">
-      <aside className="sticky top-0 hidden h-screen w-56 shrink-0 overflow-y-auto border-r bg-card lg:block">
-        <SidebarContent />
-      </aside>
+    <AppShell>
       <div className="grid min-w-0 flex-1 gap-4 p-4 xl:grid-cols-[minmax(0,1fr)_19rem] xl:items-start">
         <main className="grid min-w-0 gap-4">
           <DashboardHeader today={data.today} alerts={data.alerts} messageCount={data.messages.length} />
@@ -90,6 +87,6 @@ function Index() {
         <MessageSquareText className="size-4" />
         Guide de voyage
       </Link>
-    </div>
+    </AppShell>
   );
 }
