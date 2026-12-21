@@ -1,0 +1,615 @@
+[
+ {
+  "input": {
+   "seen": [],
+   "month": 7,
+   "style": "Family",
+   "country": "Not specified",
+   "city": null,
+   "type": null
+  },
+  "expected": [
+   {
+    "name": "Waterbom Bali",
+    "finalScore": 0.68508,
+    "covisit": 0.219183,
+    "styleFit": 2.11543,
+    "risk": 0.0462,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Sacred Monkey Forest Sanctuary",
+    "finalScore": 0.67633,
+    "covisit": 0.589992,
+    "styleFit": 0.82178,
+    "risk": 0.1463,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Tegalalang Rice Terrace",
+    "finalScore": 0.4802,
+    "covisit": 0.405974,
+    "styleFit": 0.72669,
+    "risk": 0.1837,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Tanah Lot Temple",
+    "finalScore": 0.33927,
+    "covisit": 0.222838,
+    "styleFit": 0.89049,
+    "risk": 0.2204,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Uluwatu Temple",
+    "finalScore": 0.33856,
+    "covisit": 0.204689,
+    "styleFit": 0.88467,
+    "risk": 0.1906,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Nusa Dua Beach",
+    "finalScore": 0.31322,
+    "covisit": 0.096042,
+    "styleFit": 1.1943,
+    "risk": 0.1864,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Bromo Tengger Semeru National Park",
+    "finalScore": 0.26873,
+    "covisit": 0.017772,
+    "styleFit": 0.97444,
+    "risk": 0.0591,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Sanur Beach",
+    "finalScore": 0.24402,
+    "covisit": 0.137635,
+    "styleFit": 0.89586,
+    "risk": 0.2654,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Seminyak Beach",
+    "finalScore": 0.21454,
+    "covisit": 0.144694,
+    "styleFit": 0.78794,
+    "risk": 0.2896,
+    "riskLabel": "Eleve"
+   },
+   {
+    "name": "Kuta Beach - Bali",
+    "finalScore": 0.20768,
+    "covisit": 0.149861,
+    "styleFit": 0.87748,
+    "risk": 0.3458,
+    "riskLabel": "Eleve"
+   }
+  ]
+ },
+ {
+  "input": {
+   "seen": [],
+   "month": 1,
+   "style": "Couples",
+   "country": "France",
+   "city": null,
+   "type": null
+  },
+  "expected": [
+   {
+    "name": "Sacred Monkey Forest Sanctuary",
+    "finalScore": 0.95729,
+    "covisit": 0.589992,
+    "styleFit": 1.18265,
+    "risk": 0.1458,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Tegalalang Rice Terrace",
+    "finalScore": 0.78249,
+    "covisit": 0.405974,
+    "styleFit": 1.16837,
+    "risk": 0.1785,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Tanah Lot Temple",
+    "finalScore": 0.57756,
+    "covisit": 0.222838,
+    "styleFit": 1.09208,
+    "risk": 0.2199,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Uluwatu Temple",
+    "finalScore": 0.56972,
+    "covisit": 0.204689,
+    "styleFit": 1.0842,
+    "risk": 0.1901,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Tegenungan Waterfall",
+    "finalScore": 0.52891,
+    "covisit": 0.186287,
+    "styleFit": 1.19293,
+    "risk": 0.3881,
+    "riskLabel": "Eleve"
+   },
+   {
+    "name": "Seminyak Beach",
+    "finalScore": 0.49716,
+    "covisit": 0.144694,
+    "styleFit": 1.19798,
+    "risk": 0.3845,
+    "riskLabel": "Eleve"
+   },
+   {
+    "name": "Nusa Dua Beach",
+    "finalScore": 0.49456,
+    "covisit": 0.096042,
+    "styleFit": 1.11285,
+    "risk": 0.1784,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Sanur Beach",
+    "finalScore": 0.48899,
+    "covisit": 0.137635,
+    "styleFit": 1.12197,
+    "risk": 0.2993,
+    "riskLabel": "Eleve"
+   },
+   {
+    "name": "Waterbom Bali",
+    "finalScore": 0.38508,
+    "covisit": 0.219183,
+    "styleFit": 0.5249,
+    "risk": 0.0494,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Khayangan Reflexology & Massage",
+    "finalScore": 0.35935,
+    "covisit": 0.001386,
+    "styleFit": 0.93426,
+    "risk": 0.1118,
+    "riskLabel": "Faible"
+   }
+  ]
+ },
+ {
+  "input": {
+   "seen": [
+    369,
+    481
+   ],
+   "month": 12,
+   "style": "Solo",
+   "country": "United Kingdom",
+   "city": null,
+   "type": null
+  },
+  "expected": [
+   {
+    "name": "Sacred Monkey Forest Sanctuary",
+    "finalScore": 0.79623,
+    "covisit": 0.425741,
+    "styleFit": 1.07011,
+    "risk": 0.1391,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Tegalalang Rice Terrace",
+    "finalScore": 0.6113,
+    "covisit": 0.272148,
+    "styleFit": 1.14016,
+    "risk": 0.173,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Waterbom Bali",
+    "finalScore": 0.50959,
+    "covisit": 0.263637,
+    "styleFit": 0.20702,
+    "risk": 0.0471,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Tanah Lot Temple",
+    "finalScore": 0.46425,
+    "covisit": 0.206286,
+    "styleFit": 0.82528,
+    "risk": 0.2134,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Uluwatu Temple",
+    "finalScore": 0.45421,
+    "covisit": 0.184526,
+    "styleFit": 0.83713,
+    "risk": 0.1843,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Khayangan Reflexology & Massage",
+    "finalScore": 0.44108,
+    "covisit": 7.1e-05,
+    "styleFit": 1.87787,
+    "risk": 0.1081,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Sanur Beach",
+    "finalScore": 0.38144,
+    "covisit": 0.135835,
+    "styleFit": 1.12935,
+    "risk": 0.3185,
+    "riskLabel": "Eleve"
+   },
+   {
+    "name": "Jodipan Colorful Village",
+    "finalScore": 0.3777,
+    "covisit": 0.000757,
+    "styleFit": 1.66921,
+    "risk": 0.1734,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Ramayana Ballet at Prambanan",
+    "finalScore": 0.36686,
+    "covisit": 0.003974,
+    "styleFit": 1.63195,
+    "risk": 0.1918,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Malioboro Road",
+    "finalScore": 0.36103,
+    "covisit": 0.016011,
+    "styleFit": 2.06631,
+    "risk": 0.3845,
+    "riskLabel": "Eleve"
+   }
+  ]
+ },
+ {
+  "input": {
+   "seen": [
+    650,
+    673,
+    737
+   ],
+   "month": 4,
+   "style": "Friends",
+   "country": "Australia",
+   "city": "Bali",
+   "type": null
+  },
+  "expected": [
+   {
+    "name": "Sacred Monkey Forest Sanctuary",
+    "finalScore": 0.84494,
+    "covisit": 0.464126,
+    "styleFit": 0.89304,
+    "risk": 0.1373,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Tegalalang Rice Terrace",
+    "finalScore": 0.66219,
+    "covisit": 0.286831,
+    "styleFit": 1.01354,
+    "risk": 0.1684,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Uluwatu Temple",
+    "finalScore": 0.59819,
+    "covisit": 0.22778,
+    "styleFit": 1.04952,
+    "risk": 0.1795,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Waterbom Bali",
+    "finalScore": 0.44497,
+    "covisit": 0.201584,
+    "styleFit": 0.75601,
+    "risk": 0.0462,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Kuta Beach - Bali",
+    "finalScore": 0.34204,
+    "covisit": 0.150399,
+    "styleFit": 1.01054,
+    "risk": 0.3963,
+    "riskLabel": "Eleve"
+   },
+   {
+    "name": "Tegenungan Waterfall",
+    "finalScore": 0.34186,
+    "covisit": 0.136146,
+    "styleFit": 1.0341,
+    "risk": 0.3893,
+    "riskLabel": "Eleve"
+   },
+   {
+    "name": "Nusa Dua Beach",
+    "finalScore": 0.12446,
+    "covisit": 0.101266,
+    "styleFit": 0.59392,
+    "risk": 0.1784,
+    "riskLabel": "Moyen"
+   }
+  ]
+ },
+ {
+  "input": {
+   "seen": [],
+   "month": 9,
+   "style": "Business",
+   "country": "Indonesia",
+   "city": null,
+   "type": null
+  },
+  "expected": [
+   {
+    "name": "Sacred Monkey Forest Sanctuary",
+    "finalScore": 0.67765,
+    "covisit": 0.589992,
+    "styleFit": 0.38447,
+    "risk": 0.0971,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Bromo Tengger Semeru National Park",
+    "finalScore": 0.51104,
+    "covisit": 0.017772,
+    "styleFit": 3.5639,
+    "risk": 0.0408,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Tegalalang Rice Terrace",
+    "finalScore": 0.50769,
+    "covisit": 0.405974,
+    "styleFit": 0.57708,
+    "risk": 0.1598,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Nusa Dua Beach",
+    "finalScore": 0.46466,
+    "covisit": 0.096042,
+    "styleFit": 2.58954,
+    "risk": 0.088,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Uluwatu Temple",
+    "finalScore": 0.40843,
+    "covisit": 0.204689,
+    "styleFit": 1.20788,
+    "risk": 0.132,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Ullen Sentalu Museum",
+    "finalScore": 0.40348,
+    "covisit": 0.008697,
+    "styleFit": 2.93001,
+    "risk": 0.1244,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Merapi Volcano",
+    "finalScore": 0.39487,
+    "covisit": 0.017393,
+    "styleFit": 3.20835,
+    "risk": 0.2075,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Waterbom Bali",
+    "finalScore": 0.38508,
+    "covisit": 0.219183,
+    "styleFit": 0.28858,
+    "risk": 0.0348,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Malioboro Road",
+    "finalScore": 0.37852,
+    "covisit": 0.015377,
+    "styleFit": 3.23235,
+    "risk": 0.2412,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Ramayana Ballet at Prambanan",
+    "finalScore": 0.37134,
+    "covisit": 0.006302,
+    "styleFit": 2.70322,
+    "risk": 0.1431,
+    "riskLabel": "Faible"
+   }
+  ]
+ },
+ {
+  "input": {
+   "seen": [
+    369
+   ],
+   "month": 6,
+   "style": null,
+   "country": "Germany",
+   "city": "Yogyakarta",
+   "type": null
+  },
+  "expected": [
+   {
+    "name": "Malioboro Road",
+    "finalScore": 0.70055,
+    "covisit": 0.019991,
+    "styleFit": 1.0,
+    "risk": 0.3451,
+    "riskLabel": "Eleve"
+   },
+   {
+    "name": "Merapi Volcano",
+    "finalScore": 0.58825,
+    "covisit": 0.013616,
+    "styleFit": 1.0,
+    "risk": 0.2583,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Ramayana Ballet at Prambanan",
+    "finalScore": 0.40519,
+    "covisit": 0.005097,
+    "styleFit": 1.0,
+    "risk": 0.1951,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Yogyakarta Palace",
+    "finalScore": 0.37301,
+    "covisit": 0.009392,
+    "styleFit": 1.0,
+    "risk": 0.426,
+    "riskLabel": "Eleve"
+   },
+   {
+    "name": "Ullen Sentalu Museum",
+    "finalScore": 0.37126,
+    "covisit": 0.003579,
+    "styleFit": 1.0,
+    "risk": 0.1859,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Jomblang Cave",
+    "finalScore": 0.35,
+    "covisit": 0.000858,
+    "styleFit": 1.0,
+    "risk": 0.1062,
+    "riskLabel": "Faible"
+   },
+   {
+    "name": "Sewu Temple",
+    "finalScore": 0.33507,
+    "covisit": 0.00262,
+    "styleFit": 1.0,
+    "risk": 0.2037,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Water Castle (Tamansari)",
+    "finalScore": 0.31444,
+    "covisit": 0.005016,
+    "styleFit": 1.0,
+    "risk": 0.3368,
+    "riskLabel": "Eleve"
+   },
+   {
+    "name": "Ratu Boko Temple",
+    "finalScore": 0.29514,
+    "covisit": 0.004152,
+    "styleFit": 1.0,
+    "risk": 0.3316,
+    "riskLabel": "Eleve"
+   },
+   {
+    "name": "Kalibiru National Park",
+    "finalScore": 0.22852,
+    "covisit": 0.001665,
+    "styleFit": 1.0,
+    "risk": 0.3341,
+    "riskLabel": "Eleve"
+   }
+  ]
+ },
+ {
+  "input": {
+   "seen": [
+    369,
+    481,
+    640
+   ],
+   "month": 8,
+   "style": "Family",
+   "country": "Not specified",
+   "city": null,
+   "type": "Beaches"
+  },
+  "expected": [
+   {
+    "name": "Sanur Beach",
+    "finalScore": 0.61796,
+    "covisit": 0.129088,
+    "styleFit": 0.89586,
+    "risk": 0.2654,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Goa Cina Beach",
+    "finalScore": 0.5,
+    "covisit": 0.000693,
+    "styleFit": 1.14626,
+    "risk": 0.2425,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Seminyak Beach",
+    "finalScore": 0.5,
+    "covisit": 0.151778,
+    "styleFit": 0.78794,
+    "risk": 0.2896,
+    "riskLabel": "Eleve"
+   },
+   {
+    "name": "Balekambang Beach",
+    "finalScore": 0.34576,
+    "covisit": 0.000698,
+    "styleFit": 1.11894,
+    "risk": 0.2735,
+    "riskLabel": "Moyen"
+   }
+  ]
+ },
+ {
+  "input": {
+   "seen": [],
+   "month": 3,
+   "style": "Couples",
+   "country": "Not specified",
+   "city": "Malang",
+   "type": "Beaches"
+  },
+  "expected": [
+   {
+    "name": "Goa Cina Beach",
+    "finalScore": 0.7,
+    "covisit": 0.003781,
+    "styleFit": 0.80832,
+    "risk": 0.2328,
+    "riskLabel": "Moyen"
+   },
+   {
+    "name": "Balekambang Beach",
+    "finalScore": 0.3,
+    "covisit": 0.002395,
+    "styleFit": 0.8433,
+    "risk": 0.263,
+    "riskLabel": "Moyen"
+   }
+  ]
+ }
+]

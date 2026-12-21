@@ -3,6 +3,7 @@ import pandas as pd
 import streamlit as st
 
 from features import USER_GEO, inference_row
+import traveler_ds
 from utils import load_assets, load_csv, load_json, personal_recommendations, recommendation_table
 
 # ---------------------------------------------------------
@@ -20,6 +21,13 @@ def get_assets():
 
 
 assets = get_assets()
+
+
+@st.cache_resource
+def get_risk_model():
+    return traveler_ds.load_risk_model()
+
+
 master = assets["master"]
 users, attractions = assets["users"], assets["attractions"]
 
@@ -28,7 +36,7 @@ st.title("🌍 Tourism Experience Analytics")
 page = st.sidebar.radio(
     "Navigate",
     ["Project Overview", "Tourism Analytics", "Rating Prediction", "Visit Mode Prediction",
-     "Attraction Recommendations", "Insights"],
+     "Attraction Recommendations", "Plan My Trip", "Insights"],
 )
 
 
@@ -319,6 +327,47 @@ elif page == "Attraction Recommendations":
 
 
 # ---------------------------------------------------------
+# Plan My Trip (recommendations + travel style + disappointment risk)
+# ---------------------------------------------------------
+elif page == "Plan My Trip":
+    st.header("🧳 Plan My Trip")
+    st.write("Ranks attractions for your trip by combining three signals: what similar visitors also visited, "
+             "how well the place suits your travel style, and the risk of disappointment in your travel month.")
+
+    by_id = assets["popular"].set_index("AttractionId").Attraction
+    c1, c2, c3 = st.columns(3)
+    style = c1.selectbox("Travel style", ["Family", "Couples", "Friends", "Solo", "Business"], key="trip_style")
+    month = c2.selectbox("Month of travel", list(range(1, 13)), index=6, format_func=lambda m: MONTHS[m - 1], key="trip_month")
+    origin = c3.selectbox("Your country (optional)", ["Not specified"] + sorted(master.UserCountry.dropna().unique()), key="trip_origin")
+    visited = st.multiselect("Attractions you already visited (optional)", list(by_id.index),
+                             format_func=lambda i: by_id[i], key="trip_seen")
+    f1, f2 = st.columns(2)
+    city = f1.selectbox("City", ["Any"] + sorted(assets["popular"].AttractionCity.dropna().unique()), key="trip_city")
+    atype = f2.selectbox("Attraction type", ["Any"] + sorted(assets["popular"].AttractionType.dropna().unique()), key="trip_type")
+
+    geo = None
+    if origin != "Not specified":
+        geo = master[master.UserCountry == origin].iloc[0][USER_GEO].fillna("Unknown").to_dict()
+
+    ranking = traveler_ds.plan_ranking(
+        assets, get_risk_model(), seen_ids=visited, month=month, style=style, user_geo=geo,
+        city=None if city == "Any" else city, attraction_type=None if atype == "Any" else atype, n=10)
+    if ranking.empty:
+        st.info("No attraction matches these filters.")
+    else:
+        table = ranking.reset_index(drop=True).rename(columns={
+            "AttractionCity": "City", "AttractionType": "Type", "risk_label": "Disappointment risk",
+            "style_fit": "Style fit", "final_score": "Trip score"})
+        st.dataframe(table[["Attraction", "City", "Type", "Trip score", "Style fit", "Disappointment risk"]],
+                     use_container_width=True, hide_index=True,
+                     column_config={"Trip score": st.column_config.ProgressColumn(min_value=0, max_value=1, format="%.2f"),
+                                    "Style fit": st.column_config.NumberColumn(format="%.2f")})
+    st.caption("Style fit above 1 means this travel style is over-represented among past visitors of the place. "
+               "The disappointment-risk model is a modest signal (AUC about 0.69): an indicator, not a guarantee. "
+               "Data covers Bali, Malang and Yogyakarta, 2013-2022.")
+
+
+# ---------------------------------------------------------
 # Business Insights
 # ---------------------------------------------------------
 else:
@@ -351,3 +400,4 @@ else:
             st.dataframe(clf.assign(model=clf.model.map(names).fillna(clf.model))[["model", "accuracy", "macro_f1"]]
                          .rename(columns={"model": "Model", "accuracy": "Accuracy", "macro_f1": "Macro F1"}).round(3),
                          hide_index=True, use_container_width=True)
+
