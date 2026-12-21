@@ -1,0 +1,37 @@
+{
+  "task": "binary classification: Rating <= 3 (disappointed)",
+  "selected_model": "hgb",
+  "categorical_features": [
+    "UserContinent",
+    "UserRegion",
+    "UserCountry",
+    "UserCity",
+    "Attraction",
+    "AttractionType",
+    "AttractionCity",
+    "Season"
+  ],
+  "numeric_features": [
+    "VisitYear",
+    "VisitMonth",
+    "user_prior_visits",
+    "user_prior_mean_rating",
+    "att_prior_visits",
+    "att_prior_mean_rating"
+  ],
+  "split": "temporal: train VisitYear<2018, test VisitYear>=2018 (metrics computed on this split BEFORE the final refit)",
+  "test_base_rate": 0.2152,
+  "metrics": {
+    "logreg": {
+      "roc_auc": 0.6832,
+      "average_precision": 0.3631,
+      "disappointment_rate_in_top20pct_risk": 0.3853
+    },
+    "hgb": {
+      "roc_auc": 0.6936,
+      "average_precision": 0.3878,
+      "disappointment_rate_in_top20pct_risk": 0.3975
+    }
+  },
+  "note": "Modest signal: use as a risk indicator / ranking factor, not as a guarantee."
+}
